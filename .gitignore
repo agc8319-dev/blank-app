@@ -123,8 +123,19 @@ celerybeat.pid
 # SageMath parsed files
 *.sage.py
 
-# Environments
+# Node
+node_modules/
+npm-debug.log*
+
+# Secrets / credentials — never commit these
 .env
+.env.*
+!.env.example
+service-account.json
+*-service-account.json
+.jobber-tokens.json
+
+# Environments
 .venv
 env/
 venv/
