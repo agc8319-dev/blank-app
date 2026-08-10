@@ -81,7 +81,21 @@ Do these in order — each later listing links back to the landing page.
    **Confirm on the phone before paying:** (a) Lots & Acreage / commercial land accepted on HAR, (b) photo count, (c) you can offer a 2.5–3% buyer-agent co-op, (d) zero fees at closing. Bonus question: can they also syndicate to **HAR's Commercial Gateway** (HAR's separate commercial platform — normally a $195/quarter pro membership owners can't buy directly; some commercial-savvy flat-fee brokers include it, and that's where Houston's commercial agents search). You'll sign a limited-service listing agreement with their broker; you remain the negotiator.
 6. **LoopNet Silver — $131/mo list ($89–$131 by market).** Sign up as owner, pick Silver for this one listing; it's quoted per-listing on a sales call, so push back toward the low end. Same description + photos. Skip Gold ($495+) unless week-2 traffic disappoints.
 7. **Land.com network — Standard, ~$90/mo.** One listing covers Land.com + LandWatch + Land And Farm (12M+ visits/mo combined). Single listings are quoted by a regional rep at signup; Standard placement is sufficient — Premium/Signature just buy a higher slot on the same pages.
-8. **Free extras (30 min total):** Facebook Marketplace, Craigslist Houston ($5), Zillow FSBO (list as land/lot). Each links to the landing page.
+8. **Free extras (about an hour total):** Facebook Marketplace, Craigslist Houston ($5), Zillow FSBO (list as land/lot), plus the free commercial sites below. Each links to the landing page.
+
+   **Add — free, real commercial/land audiences:**
+
+   | Site | Cost | Why |
+   |---|---|---|
+   | **Brevitas** (brevitas.com) | $0 | Free to join and post; 45,000+ CRE professionals — a genuine commercial audience |
+   | **MyEListing** (myelisting.com) | $0 | Free commercial listings, investor + broker traffic |
+   | **CommercialSearch** (commercialsearch.com) | $0 | NAR-backed free commercial platform |
+   | **Nextdoor** | $0 | Post in the Sheldon/Lake Houston area — feeds the "neighbor buys the land" outcome, which happens more than you'd think |
+   | LinkedIn (personal post + Houston CRE groups) | $0 | One post with the drone shot + landing page link; ask friends to reshare |
+
+   **Optional — only if you want max saturation (~$25–$99/mo each):** LandSearch, LandHub, and the LANDFLIP network are legitimate land marketplaces but largely duplicate the Land.com network's audience; Commercial Exchange (Moody's) posts start at $99/mo; QuantumListing (~$90/yr). Fine to skip in month one.
+
+   **Skip — wrong audience or redundant:** Landmodo ($8.33/mo but built for cheap owner-financed rural dirt, not $1.5M commercial), FSBO.com and ForSaleByOwner.com ($100–$400 residential packages — your flat-fee MLS already does their job better), eBay real estate (novelty ad format), OfferUp (garage-sale audience). One ask for your LoopNet rep: confirm your Silver listing syndicates to CoStar's **Showcase.com and CityFeet** — it's typically included, and that's three sites for one fee.
 9. **Update the existing sign (Day 2–3).** You already have the sign — make sure it shows the AI receptionist number and add a QR sticker (~$10 at any print shop) pointing at the landing page. Drive-by buyers on a parkway are real buyers, and the QR turns them into logged leads instead of missed calls.
 10. **Open title early.** Pick a title company (any major: Stewart, Fidelity, Alamo) and tell them a contract is coming on this parcel. Costs nothing; saves 1–2 weeks at contract time. Ask them for the Texas REALTORS *Commercial Contract — Unimproved Property* form or have a real-estate attorney (flat fee ~$750–$1,500) ready to paper the deal. Worth it on a seven-figure FSBO.
 
@@ -190,7 +204,7 @@ Flow: **Ad/listing/sign → landing page or AI number → Formspree/transcript �
 - [ ] Create Formspree form ($10/mo plan for volume + auto-response), paste ID into `index.html`, connect Google Sheets
 - [ ] Enable GitHub Pages (README) — landing page live
 - [ ] Add QR sticker + AI receptionist number to the existing sign
-- [ ] Post: Crexi → flat-fee MLS → LoopNet Silver → Land.com → Marketplace/Craigslist/Zillow
+- [ ] Post: Crexi → flat-fee MLS → LoopNet Silver → Land.com → Marketplace/Craigslist/Zillow → free commercial sites (Brevitas, MyEListing, CommercialSearch, Nextdoor, LinkedIn)
 - [ ] Launch Google + Meta ads
 - [ ] Email 15–20 brokers with co-op offer; letters to adjacent owners
 - [ ] Warm up a title company + line up a flat-fee real-estate attorney
@@ -207,4 +221,5 @@ Flow: **Ad/listing/sign → landing page or AI number → Formspree/transcript �
 - Ten-X auction model: [Ten-X — sell commercial real estate](https://www.ten-x.com/sell-commercial-real-estate), [How Ten-X auctions work](https://www.ten-x.com/knowledge-center/education/how-ten-x-auctions-work)
 - Sale timelines: [Auction Section — commercial property sale timeline in Texas](https://www.auctionsection.com/blog/commercial-property-sale-timeline/), [how long to sell land](https://www.auctionsection.com/blog/how-long-to-sell-land/)
 - AI answering services: [Upfirst — best AI answering services 2026](https://upfirst.ai/blog/best-ai-answering-services), [Allo — AI answering services guide](https://www.withallo.com/blog/best-ai-answering-services-guide), [Dapta — AI answering service cost 2026](https://dapta.ai/blog-posts/ai-answering-service-cost/)
+- Free/secondary listing sites: [SharpLaunch — CRE listing sites guide 2026](https://www.sharplaunch.com/blog/the-ultimate-guide-to-commercial-real-estate-listing-sites), [12 free CRE listing websites](https://crewebsitedesign.com/12-free-cre-listing-websites/), [RealtyLync — free CRE listing sites 2026](https://www.realtylync.com/en/workplan/englishblogPost/free-commercial-real-estate-listing-sites-2026/), [The Land Geek — best websites to sell land 2026](https://www.thelandgeek.com/blog-best-websites-to-sell-land-2026/)
 - Parcel records: [Redfin — 9001 C E King Pkwy](https://www.redfin.com/TX/Houston/9001-C-E-King-Pkwy-77044/home/108237544), [LoopNet property record](https://www.loopnet.com/property/9001-c-e-king-pkwy-houston-tx-77044/48201-0421930000069/), [HAR listing page](https://www.har.com/homedetail/9001-c-e-king-pkwy-houston-tx-77044/3036939), [HCAD property search](https://hcad.org/property-search/property-search)
