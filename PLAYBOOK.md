@@ -46,7 +46,7 @@ Commercial land in the Houston market typically takes **3–9 months** to sell. 
 
 | Item | Cost | Notes |
 |---|---|---|
-| Crexi | **$0** | Free for owners. Do this first — best free commercial exposure |
+| Free commercial trio: Brevitas + MyEListing + CommercialSearch | **$0** | The free commercial exposure layer — all three confirmed open to unlicensed owners (Crexi is **not** — see the license check in §4) |
 | LoopNet Silver | **$131/mo** list price | CoStar doesn't publish pricing — quotes run **$89–$131/mo by market**, per-listing. Higher tiers: Gold $495–$649, Platinum $999–$1,249, Diamond $1,099–$2,499/mo — skip unless week-2 traffic flops; Silver is the right tier for one parcel |
 | Land.com network (one listing = Land.com + LandWatch + Land And Farm) | **~$90/mo** Standard | Single-listing Standard tier; sold by regional rep, so the exact quote comes on signup (published broker bundles run $7,140–$15,540/yr for 5–20 listings — not you). Premium/Signature placements cost several ×  more; Standard is fine |
 | Facebook Marketplace | $0 | Free; surprisingly strong for land |
@@ -61,12 +61,34 @@ Commercial land in the Houston market typically takes **3–9 months** to sell. 
 
 ## 4. Launch sequence (Days 1–3)
 
+### License reality check — who lets an unlicensed owner post
+
+Verified against each platform's own help-center/terms language (sources at bottom):
+
+| Channel | Owner access | The fine print |
+|---|---|---|
+| LoopNet (paid) | ✅ Yes | Help center explicitly says no broker needed; you must be the principal. FSBO listings expressly supported |
+| → Showcase.com + CityFeet | ✅ Via LoopNet | No direct owner portal, but your LoopNet listing syndicates to both automatically |
+| HAR MLS (flat-fee) | ✅ Via flat-fee broker | You stay unlicensed; their broker holds the listing |
+| Brevitas | ✅ Yes | Free basic membership, self-serve "Create Listing Myself"; built for owners and brokers alike |
+| MyEListing | ✅ Yes | Free, unlimited, actively courts FSBO sellers |
+| CommercialSearch (Yardi) | ✅ Yes, slow start | Free and owner-open, but new accounts are manually validated (~24 business hrs; expedite at 844-936-1715). Syndicates to CommercialCafe + PropertyShark |
+| Land.com network | ✅ Yes, paid only | No license needed; self-serve at land.com/addlisting; single-listing plans ~$35–$99/mo |
+| LandSearch | ✅ Yes | Free first basic listing; has dedicated FSBO sections |
+| QuantumListing | ✅ Yes | ~$90–100/yr, owners explicitly welcome |
+| Facebook/Craigslist/Nextdoor/LinkedIn | ✅ Yes | Open classifieds |
+| **Crexi** | ❌ **Broker-only for sales** | Crexi's help center: it "currently does not let owners list properties on their sale side" — sale listings require a Listing Broker profile. **Excluded from this plan** (don't fake the broker role; it violates their policy) |
+| **Zillow** | ❌ **No commercial** | FSBO flow exists, but Zillow's Listings Quality Policy expressly bars commercial real estate, including commercially classified land. **Excluded** |
+| **Ten-X** | ❌ Broker-required | Every auction runs through a listing broker (they'll pair you with one — with a seller-side commission). Only relevant as the week-4 pivot, eyes open |
+| **HAR Commercial Gateway** | ❌ Pros only | $195/qtr professional membership; reachable only if your flat-fee broker syndicates there |
+| Commercial Exchange (Moody's) | ⚠️ Unclear | $99/mo tier is marketed to "CRE professionals"; no published owner path. Skip |
+
 Do these in order — each later listing links back to the landing page.
 
 1. **Landing page live (Day 1).** Follow README: enable GitHub Pages, create the free Formspree form, replace the phone-number placeholders, drop in your drone photos. Optionally buy a domain and point it.
 2. **Formspree → Google Sheets + email.** In Formspree: set notification email (agc8319@gmail.com), enable the Google Sheets integration. Every lead lands in a spreadsheet automatically — that's your CRM, zero effort.
 3. **Gmail auto-reply filter.** Gmail → Settings → Filters → matches `LEAD — 9001` → apply label "King Pkwy Leads" + star. Set a Gmail template ("info pack" reply with survey + photos attached) so responding takes one click. Vacation-responder-style instant auto-reply is optional; a fast personal reply converts better.
-4. **Crexi (free).** crexi.com → Add Property → Land. Full description (§5), all photos, survey PDF, price. Link the landing page in the description.
+4. **Free commercial trio.** Brevitas (free membership → "Create Listing Myself"), MyEListing (free, unlimited), and CommercialSearch (free; start this one first since Yardi manually validates new accounts for ~24 business hours — call 844-936-1715 to expedite). Full description (§5), all photos, survey PDF, landing-page link in each. *(Crexi would have been here, but its help center restricts sale listings to broker profiles — excluded.)*
 5. **Flat-fee MLS on HAR — the exact options.** Your parcel goes in HAR's **Lots & Acreage** class, which syndicates to har.com (the dominant Houston property portal), Zillow, Realtor.com, and Redfin — and puts you in front of every buyer's agent in the MLS.
 
    | Provider | Price | Terms | Land? |
@@ -81,21 +103,11 @@ Do these in order — each later listing links back to the landing page.
    **Confirm on the phone before paying:** (a) Lots & Acreage / commercial land accepted on HAR, (b) photo count, (c) you can offer a 2.5–3% buyer-agent co-op, (d) zero fees at closing. Bonus question: can they also syndicate to **HAR's Commercial Gateway** (HAR's separate commercial platform — normally a $195/quarter pro membership owners can't buy directly; some commercial-savvy flat-fee brokers include it, and that's where Houston's commercial agents search). You'll sign a limited-service listing agreement with their broker; you remain the negotiator.
 6. **LoopNet Silver — $131/mo list ($89–$131 by market).** Sign up as owner, pick Silver for this one listing; it's quoted per-listing on a sales call, so push back toward the low end. Same description + photos. Skip Gold ($495+) unless week-2 traffic disappoints.
 7. **Land.com network — Standard, ~$90/mo.** One listing covers Land.com + LandWatch + Land And Farm (12M+ visits/mo combined). Single listings are quoted by a regional rep at signup; Standard placement is sufficient — Premium/Signature just buy a higher slot on the same pages.
-8. **Free extras (about an hour total):** Facebook Marketplace, Craigslist Houston ($5), Zillow FSBO (list as land/lot), plus the free commercial sites below. Each links to the landing page.
+8. **Free classifieds + land extras (about an hour total):** Facebook Marketplace, Craigslist Houston ($5), **LandSearch** (free first basic listing, dedicated FSBO sections), **Nextdoor** (post in the Sheldon/Lake Houston area — feeds the "neighbor buys the land" outcome, which happens more than you'd think), and **LinkedIn** (one personal post with the drone shot + landing page link; share into Houston CRE groups; ask friends to reshare). Each links to the landing page. *(No Zillow — its quality policy expressly bars commercial property, including commercially classified land.)*
 
-   **Add — free, real commercial/land audiences:**
+   **Optional — max saturation only (~$10–$100/mo or /yr each):** QuantumListing (~$90–100/yr, owners explicitly welcome), LandHub (paid month-to-month, owner-open), LANDFLIP (its ~$10/mo ENTRY tier is literally FSBO-only). All largely duplicate audiences you're already buying; fine to skip in month one.
 
-   | Site | Cost | Why |
-   |---|---|---|
-   | **Brevitas** (brevitas.com) | $0 | Free to join and post; 45,000+ CRE professionals — a genuine commercial audience |
-   | **MyEListing** (myelisting.com) | $0 | Free commercial listings, investor + broker traffic |
-   | **CommercialSearch** (commercialsearch.com) | $0 | NAR-backed free commercial platform |
-   | **Nextdoor** | $0 | Post in the Sheldon/Lake Houston area — feeds the "neighbor buys the land" outcome, which happens more than you'd think |
-   | LinkedIn (personal post + Houston CRE groups) | $0 | One post with the drone shot + landing page link; ask friends to reshare |
-
-   **Optional — only if you want max saturation (~$25–$99/mo each):** LandSearch, LandHub, and the LANDFLIP network are legitimate land marketplaces but largely duplicate the Land.com network's audience; Commercial Exchange (Moody's) posts start at $99/mo; QuantumListing (~$90/yr). Fine to skip in month one.
-
-   **Skip — wrong audience or redundant:** Landmodo ($8.33/mo but built for cheap owner-financed rural dirt, not $1.5M commercial), FSBO.com and ForSaleByOwner.com ($100–$400 residential packages — your flat-fee MLS already does their job better), eBay real estate (novelty ad format), OfferUp (garage-sale audience). One ask for your LoopNet rep: confirm your Silver listing syndicates to CoStar's **Showcase.com and CityFeet** — it's typically included, and that's three sites for one fee.
+   **Skip — owner-blocked, wrong audience, or redundant:** Crexi and Ten-X (broker-gated — see license check above), Zillow (no commercial), Commercial Exchange (marketed to CRE professionals, no published owner path), Landmodo (built for cheap owner-financed rural dirt, not $1.5M commercial), FSBO.com / ForSaleByOwner.com ($100–$400 residential packages — your flat-fee MLS already does their job better), eBay real estate (novelty ad format), OfferUp (garage-sale audience). Good news from the audit: your LoopNet listing **does** syndicate to Showcase.com and CityFeet automatically — three CoStar surfaces for the one Silver fee.
 9. **Update the existing sign (Day 2–3).** You already have the sign — make sure it shows the AI receptionist number and add a QR sticker (~$10 at any print shop) pointing at the landing page. Drive-by buyers on a parkway are real buyers, and the QR turns them into logged leads instead of missed calls.
 10. **Open title early.** Pick a title company (any major: Stewart, Fidelity, Alamo) and tell them a contract is coming on this parcel. Costs nothing; saves 1–2 weeks at contract time. Ask them for the Texas REALTORS *Commercial Contract — Unimproved Property* form or have a real-estate attorney (flat fee ~$750–$1,500) ready to paper the deal. Worth it on a seven-figure FSBO.
 
@@ -103,7 +115,7 @@ Do these in order — each later listing links back to the landing page.
 
 ## 5. Listing copy (paste-ready)
 
-### Headline (MLS/Crexi/LoopNet)
+### Headline (MLS/LoopNet/Brevitas)
 > **5 Acres Unrestricted Commercial — C E King Pkwy Frontage — Beltway 8 / US-90 Corridor**
 
 ### Full description (~190 words)
@@ -182,7 +194,7 @@ Flow: **Ad/listing/sign → landing page or AI number → Formspree/transcript �
 | **3** | Decision point: if no offer in sight, drop list price visibly (e.g. $1,395,000 — a new "just reduced" event on every platform) and re-blast brokers | At least one written offer |
 | **4** | Negotiate. Counter fast, keep two buyers warm if possible; sign, open title (already warm from Day 1) | Executed contract |
 
-**If week 4 arrives without a real offer:** the market has spoken on price/terms. Pivots, in order: (a) cut to near the $1.25M floor and re-launch as "priced below county appraisal" — a genuinely strong hook; (b) list with Ten-X auction ($0 upfront, 3% buyer premium, committed ~90-day list-to-close); (c) take the best cash-investor offer from your lead sheet.
+**If week 4 arrives without a real offer:** the market has spoken on price/terms. Pivots, in order: (a) cut to near the $1.25M floor and re-launch as "priced below county appraisal" — a genuinely strong hook; (b) Ten-X auction — $0 upfront and a 3% buyer-paid fee, but know that Ten-X requires a listing broker (they'll pair you with one, and that broker's seller-side commission applies), so this pivot means giving up the pure-FSBO model; (c) take the best cash-investor offer from your lead sheet.
 
 ---
 
@@ -204,7 +216,7 @@ Flow: **Ad/listing/sign → landing page or AI number → Formspree/transcript �
 - [ ] Create Formspree form ($10/mo plan for volume + auto-response), paste ID into `index.html`, connect Google Sheets
 - [ ] Enable GitHub Pages (README) — landing page live
 - [ ] Add QR sticker + AI receptionist number to the existing sign
-- [ ] Post: Crexi → flat-fee MLS → LoopNet Silver → Land.com → Marketplace/Craigslist/Zillow → free commercial sites (Brevitas, MyEListing, CommercialSearch, Nextdoor, LinkedIn)
+- [ ] Post: flat-fee MLS → LoopNet Silver → free commercial trio (Brevitas, MyEListing, CommercialSearch) → Land.com → LandSearch → Marketplace/Craigslist → Nextdoor/LinkedIn *(no Crexi, no Zillow — owner-blocked; see §4 license check)*
 - [ ] Launch Google + Meta ads
 - [ ] Email 15–20 brokers with co-op offer; letters to adjacent owners
 - [ ] Warm up a title company + line up a flat-fee real-estate attorney
@@ -214,7 +226,7 @@ Flow: **Ad/listing/sign → landing page or AI number → Formspree/transcript �
 ## Sources
 
 - LoopNet pricing tiers: [SoftwareFinder — LoopNet pricing](https://softwarefinder.com/property-management-software/loopnet) (Silver $131, Gold $495, Platinum $999, Diamond $1,099+), [RealEstateStackHub — LoopNet 2026](https://realestatestackhub.com/directory/loopnet), [LoopNet ad packages comparison](https://www.loopnet.com/solutions/ad-packages/comparison), [LoopNet help center — pricing options](https://broker-owner-loopnet-help-center.helpscoutdocs.com/article/769-what-are-the-pricing-options-on-loopnet)
-- Crexi free owner listings: [Crexi](https://www.crexi.com/), [Crexi add properties](https://www.crexi.com/add-properties)
+- Owner-access (license) audit: [Crexi help center — set broker/agent status (owners blocked from sale listings)](https://learn.crexi.com/important-set-your-broker/agent-status-before-adding-a-listing-crexi-help-center), [LoopNet — do you have to be a broker to advertise? (no)](https://broker-owner-loopnet-help-center.helpscoutdocs.com/article/761-do-you-have-to-be-a-broker-to-advertise-on-loopnet), [LoopNet — FSBO listings](https://broker-owner-loopnet-help-center.helpscoutdocs.com/article/771-can-i-list-a-property-as-for-sale-by-owner), [Yardi agreement for property owners/managers/brokers](https://www.commercialsearch.com/add-a-listing/), [Land.com — how to sell land by owner](https://network.land.com/selling/prep-your-land-for-sale/), [LandSearch FSBO listings](https://www.landsearch.com/), [QuantumListing — brokers, owners, and tenants](https://quantumlisting.com/)
 - Flat-fee MLS Houston: [Homecoin $149 Houston (12-mo, max photos)](https://homecoin.com/flat-fee-mls/houston-texas), [Flat Fee By YOU $95](https://www.flatfeebyyou.com/houston), [Houzeo pricing — Bronze $399 / Silver $449+0.5% / Gold $479+1%](https://www.houzeo.com/flat-fee-mls/texas), [Flat Fee Discount Realty Houston — lists lots/land/acreage](https://flatfeediscountrealty.com/houston/), [Clever — Houston flat-fee MLS companies](https://listwithclever.com/flat-fee-mls-listing/texas/houston/)
 - HAR Commercial Gateway: [Commercial Gateway FAQ — $195/quarter membership](https://www.harconnect.com/commercial-gateway-frequently-asked-questions/), [HAR MLS subscriber fees](https://www.har.com/mlsfees)
 - Land.com network pricing: [Land.com advertise/listing plans](https://network.land.com/advertise-listing-plans/) (single-listing quotes via regional rep), [Discount Land Investing — Standard from ~$90/mo](https://discountlandinvesting.com/blogs/news/where-to-list-land-for-sale-in-2025-top-7-sites-ranked), [Landydandy 2026 comparison — broker bundles $7,140–$15,540/yr](https://landydandy.com/best-place-to-list-your-land)
