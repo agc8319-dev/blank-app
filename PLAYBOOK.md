@@ -1,0 +1,176 @@
+# 30-Day Sale Playbook — 9001 C E King Pkwy, Houston, TX 77044
+
+**5.0 acres (217,800 SF) · Commercial (General) · List: $1,500,000 (~$6.89/SF)**
+Strategy: DIY / for-sale-by-owner with flat-fee MLS, free + paid listing platforms, a dedicated landing page, and $500–$1,500/mo in paid ads. No owner financing. *(Private note: floor is $1.25M — never publish that number anywhere.)*
+
+---
+
+## 1. Honest expectations first
+
+Commercial land in the Houston market typically takes **3–9 months** to sell. What 30 days *can* realistically produce with this playbook is a **signed contract**, with closing 2–3 weeks later for cash or 45–60 days for financed buyers. The three levers that speed it up, in order of power: price responsiveness (you have a $250K band to work with), broker co-op (2.5–3% to buyer's agents brings the entire brokerage community to your side), and instant follow-up on every lead. If week 3 arrives with no serious offers, the pivot options are at the bottom of this doc.
+
+"Hundreds of leads" is achievable on volume — land listings + ads at this budget generate lots of inquiries — but expect ~80% tire-kickers and lowball land investors. The system below filters them automatically so it stays hands-off.
+
+---
+
+## 2. Verified property facts
+
+| Fact | Value | Source |
+|---|---|---|
+| Address | 9001 C E King Pkwy, Houston, TX 77044 | Public record |
+| Lot size | 217,800 SF = exactly 5.0 acres | County record (via Redfin/LoopNet index) |
+| Classification | Commercial (General) | HCAD |
+| HCAD account | 042-193-000-0069 (parcel 48201-0421930000069) | LoopNet property record |
+| Improvements | 2014 manufactured home, 3/2, 1,216 SF | County record |
+| Asking | $1,500,000 = $6.89/SF = $300K/acre | — |
+
+> **Note:** hcad.org was blocked from my sandbox, so I verified the parcel through public record mirrors (Redfin, LoopNet, HAR indexes) rather than pulling the $1.25M appraised value directly. Before listing, print the HCAD record yourself (hcad.org → search account 0421930000069) — buyers will ask for it, and it's a credibility asset if the appraised value supports your price.
+
+---
+
+## 3. Budget: what everything costs
+
+### One-time setup (~$400–$950)
+
+| Item | Cost | Notes |
+|---|---|---|
+| Flat-fee MLS (HAR) | $150–$500 | See §4. Confirm the plan covers **Lots & Acreage / commercial land** before paying |
+| Property sign/banner, 4'×8' | $100–$250 | Phone + QR code to landing page. A parkway lot advertises itself 24/7 |
+| QR code | $0 | Any free generator → point at your landing page URL |
+| Domain (optional but recommended) | ~$12/yr | e.g. `cekingland.com` — cleaner for ads and the sign |
+| Craigslist listing | $5 | Houston → real estate by owner |
+| Landing page hosting | $0 | GitHub Pages (already built — see README) |
+| Drone/photos | $0 | You already have them |
+
+### Monthly (~$680–$1,990/mo)
+
+| Item | Cost | Notes |
+|---|---|---|
+| Crexi | **$0** | Free for owners. Do this first — best free commercial exposure |
+| LoopNet Silver | ~$89–$130/mo | Free tier is invisible to the public; Silver is the minimum real tier. Gold (~$500+) only if week 2 traffic disappoints |
+| Land.com network (Land.com + LandWatch + Land And Farm) | ~$60–$100/mo | 12M+ visits/mo across the network; land buyers specifically |
+| Facebook Marketplace | $0 | Free; surprisingly strong for land |
+| Google Ads | ~$450–$900/mo | $15–$30/day — see §6 |
+| Meta (FB/IG) ads | ~$225–$600/mo | $7.50–$20/day — see §6 |
+| Formspree (lead form) | $0–$10/mo | Free = 50 leads/mo; $10 = 1,000/mo. At "hundreds of leads," pay the $10 |
+
+**30-day total: roughly $1,100–$2,900 all-in.** Compare: a 5% broker commission at $1.4M is $70,000.
+
+---
+
+## 4. Launch sequence (Days 1–3)
+
+Do these in order — each later listing links back to the landing page.
+
+1. **Landing page live (Day 1).** Follow README: enable GitHub Pages, create the free Formspree form, replace the phone-number placeholders, drop in your drone photos. Optionally buy a domain and point it.
+2. **Formspree → Google Sheets + email.** In Formspree: set notification email (agc8319@gmail.com), enable the Google Sheets integration. Every lead lands in a spreadsheet automatically — that's your CRM, zero effort.
+3. **Gmail auto-reply filter.** Gmail → Settings → Filters → matches `LEAD — 9001` → apply label "King Pkwy Leads" + star. Set a Gmail template ("info pack" reply with survey + photos attached) so responding takes one click. Vacation-responder-style instant auto-reply is optional; a fast personal reply converts better.
+4. **Crexi (free).** crexi.com → Add Property → Land. Full description (§5), all photos, survey PDF, price. Link the landing page in the description.
+5. **Flat-fee MLS.** Pick a Texas flat-fee broker that lists land on HAR — e.g. Homecoin (~$149), Flat Fee By YOU (~$95, Houston-local), Houzeo (~$399 tiers). **Call first and confirm: (a) they list Lots & Acreage/commercial land on HAR, (b) how many photos, (c) that you can offer a buyer-agent co-op of 2.5–3%.** The co-op is what makes the MLS listing work — it deputizes every buyer's agent in Houston as your sales force. You'll sign a limited-service listing agreement with their broker; you remain the negotiator.
+6. **LoopNet Silver.** Sign up as owner, pick Silver for this one listing. Same description + photos.
+7. **Land.com network.** One Standard listing (~$90/mo) syndicates across Land.com, LandWatch, Land And Farm.
+8. **Free extras (30 min total):** Facebook Marketplace, Craigslist Houston ($5), Zillow FSBO (list as land/lot). Each links to the landing page.
+9. **Sign on the property (Day 2–3).** Local sign shop or 48hourprint-style banner: "5 ACRES COMMERCIAL — FOR SALE — (phone) — QR". Drive-by buyers on a parkway are real buyers.
+10. **Open title early.** Pick a title company (any major: Stewart, Fidelity, Alamo) and tell them a contract is coming on this parcel. Costs nothing; saves 1–2 weeks at contract time. Ask them for the Texas REALTORS *Commercial Contract — Unimproved Property* form or have a real-estate attorney (flat fee ~$750–$1,500) ready to paper the deal. Worth it on a seven-figure FSBO.
+
+---
+
+## 5. Listing copy (paste-ready)
+
+### Headline (MLS/Crexi/LoopNet)
+> **5 Acres Unrestricted Commercial — C E King Pkwy Frontage — Beltway 8 / US-90 Corridor**
+
+### Full description (~190 words)
+> Rare 5.0-acre (217,800 SF) commercial tract with direct frontage on C E King Parkway in the fast-growing Sheldon / Lake Houston corridor of northeast Houston. No zoning — HCAD-classified Commercial (General) — making the site a blank canvas for truck parking, outdoor storage, retail pad, industrial service, self-storage, or build-to-suit. Minutes from Beltway 8 (Sam Houston Tollway) and US-90 with straight-shot access to downtown Houston, and positioned near the Generation Park growth corridor driving some of the strongest commercial absorption in the metro.
+>
+> Survey in hand. A 2014 manufactured home (3/2, 1,216 SF) on site can convey or be removed — buyer's choice. Utilities: [FILL IN — water/sewer/electric]. [FILL IN] feet of road frontage.
+>
+> Priced at $1,500,000 ($6.89/SF · $300K/acre). Seller is motivated, title-ready, and prioritizing speed and certainty of close — cash buyers can close in 2–3 weeks. All serious offers answered within 24 hours. Buyer-agent co-op offered. Full info pack (survey, aerials, utility details) at [landing page URL] or (phone).
+
+### Short version (Marketplace/Craigslist, ~60 words)
+> 5 acres commercial land, C E King Pkwy frontage, NE Houston (77044). No zoning — truck yard, storage, retail, anything. Minutes to Beltway 8 & US-90. Survey ready, fast close, motivated seller. $1.5M ($300K/acre). Info pack: [URL] or call/text (phone). Brokers welcome — co-op offered.
+
+---
+
+## 6. Paid ads ($500–$1,500/mo)
+
+Split roughly **60% Google Search / 40% Meta**. Google catches people actively hunting land; Meta finds passive investors/developers.
+
+### Google Ads (Search campaign, $15–$30/day)
+- **Geo:** Texas statewide + add a nationwide "investor" ad group if budget allows (out-of-state land buyers are common). Location option: *presence or interest*.
+- **Keywords (phrase match):** "commercial land for sale houston", "commercial lots houston tx", "land for sale beltway 8", "acreage for sale houston", "commercial property northeast houston", "truck parking land for sale houston", "industrial land houston", "5 acres for sale houston".
+- **Negatives:** lease, rent, residential, house, apartment, cheap, free, owner finance, jobs.
+- **Headlines (rotate):** "5 Acres Commercial — Houston" · "$300K/Acre — Beltway 8 Area" · "Unrestricted Land, No Zoning" · "C E King Pkwy Frontage" · "Survey Ready — Fast Close" · "NE Houston Commercial Lot" · "217,800 SF Commercial Tract" · "Motivated Seller — 5 Acres"
+- **Descriptions:** "5-acre unrestricted commercial tract minutes from Beltway 8 & US-90. Survey in hand, close in weeks. Get the info pack." · "No zoning — truck yard, storage, retail, build-to-suit. Priced to move at $6.89/SF. Serious offers answered in 24 hrs."
+- **Conversion tracking:** count the Formspree thank-you as the conversion (Formspree can redirect to a `/thanks.html` you track, or track button clicks via Google Tag). Even rough tracking beats none.
+
+### Meta ads (FB/IG, $7.50–$20/day)
+- **Objective:** Leads → send to landing page (special ad category: Housing — Meta requires it for real estate; targeting gets coarser but still works).
+- **Audience:** Texas (Housing category limits radius targeting; statewide is fine), interests where available: real estate investing, commercial real estate.
+- **Creative:** your best drone shot with a simple overlay: "5 ACRES · COMMERCIAL · $1.5M — Beltway 8 corridor, Houston."
+- **Primary text:** "5 unrestricted commercial acres on C E King Pkwy, NE Houston. No zoning — truck yard, storage, retail, build-to-suit. Minutes to Beltway 8 & US-90. Survey ready, motivated seller, fast close. Tap for the full info pack."
+- Also post free in Houston real estate investor Facebook groups and on your own profile; land posts get shared.
+
+### The multiplier that costs one email: broker outreach
+Send 15–20 Houston industrial/land brokers (Colliers, NAI Partners, Cushman land teams, plus small NE-Houston shops) a two-line email: parcel, price, "2.5–3% co-op to the buy side, fast close, info pack attached." A broker with a truck-yard client is your single most likely 30-day buyer. Also mail/knock the **adjacent parcel owners** (look them up on HCAD) — neighbors buy land more often than anyone expects.
+
+---
+
+## 7. Hands-off lead machine
+
+Flow: **Ad/listing → landing page → Formspree → Google Sheet + Gmail label → one-click templated reply.**
+
+- Every lead auto-logs to the Sheet with name/phone/email/buyer-type/message. That's the CRM.
+- The `buyer_type` dropdown pre-qualifies: prioritize *Developer*, *Owner-user*, and *Broker with buyer*; batch-reply to *Investor* (mostly discount hunters at this price point).
+- Reply template (save as Gmail template): attach survey + 3 best aerials + HCAD printout, restate price and "offers answered in 24 hours," offer a site-walk slot.
+- 10 minutes, twice a day: open the label, one-click reply, log any phone calls in the Sheet. That's the entire manual workload.
+
+---
+
+## 8. 30-day sprint calendar
+
+| Week | Focus | Success marker |
+|---|---|---|
+| **1** | Everything in §4 live; ads on by day 3–4; broker email + neighbor letters out | Listings live on 6+ channels, first 20+ leads |
+| **2** | Optimize: pause dead keywords, double budget on whatever produces qualified leads; host site walks; chase every *Developer/Owner-user* lead by phone | 2–3 site visits or serious info-pack conversations |
+| **3** | Decision point: if no offer in sight, drop list price visibly (e.g. $1,395,000 — a new "just reduced" event on every platform) and re-blast brokers | At least one written offer |
+| **4** | Negotiate. Counter fast, keep two buyers warm if possible; sign, open title (already warm from Day 1) | Executed contract |
+
+**If week 4 arrives without a real offer:** the market has spoken on price/terms. Pivots, in order: (a) cut to near the $1.25M floor and re-launch as "priced below county appraisal" — a genuinely strong hook; (b) list with Ten-X auction ($0 upfront, 3% buyer premium, committed ~90-day list-to-close); (c) take the best cash-investor offer from your lead sheet.
+
+---
+
+## 9. Legal notes (Texas FSBO, commercial land)
+
+- FSBO is fully legal; the flat-fee MLS listing agreement is "limited service" — the broker lists, you negotiate.
+- No seller's disclosure notice is required for vacant/commercial land (that's a residential requirement), but you must still disclose known material defects. If the manufactured home conveys, its title transfers via a TDHCA **Statement of Ownership** — the title company handles it, just flag it early.
+- Put the buyer-agent co-op in writing per deal (a one-page registration/fee agreement) so a broker's commission claim never clouds your closing.
+- Use the Texas REALTORS Commercial Contract — Unimproved Property form or an attorney-drafted contract. On a seven-figure FSBO, a $1,000 flat-fee real-estate attorney at contract time is the best money in this whole plan.
+- Watch for "sight-unseen cash offer" texts within days of listing — that's the wholesaler swarm. They're the 50–70%-of-value crowd; the lead sheet's buyer-type field keeps them out of your priority queue.
+
+---
+
+## 10. This week's checklist
+
+- [ ] Print HCAD record for account 0421930000069 (verify the $1.25M appraisal figure)
+- [ ] Fill the [CONFIRM] blanks in `index.html` + §5 copy: utilities, road frontage, flood status
+- [ ] Add the lead phone number in `index.html` (2 places) — a free Google Voice number keeps Dad's cell private and forwards calls/texts
+- [ ] Create Formspree form, paste ID into `index.html`, connect Google Sheets
+- [ ] Enable GitHub Pages (README) — landing page live
+- [ ] Order sign; generate QR code
+- [ ] Post: Crexi → flat-fee MLS → LoopNet Silver → Land.com → Marketplace/Craigslist/Zillow
+- [ ] Launch Google + Meta ads
+- [ ] Email 15–20 brokers with co-op offer; letters to adjacent owners
+- [ ] Warm up a title company + line up a flat-fee real-estate attorney
+
+---
+
+## Sources
+
+- LoopNet pricing tiers: [LoopNet Silver plan](https://www.loopnet.com/solutions/ad-packages/silver-listing-plan), [LoopNet help center — pricing options](https://broker-owner-loopnet-help-center.helpscoutdocs.com/article/769-what-are-the-pricing-options-on-loopnet), [RentalRealEstate LoopNet review](https://rentalrealestate.com/tools/loopnet/)
+- Crexi free owner listings: [Crexi](https://www.crexi.com/), [Crexi add properties](https://www.crexi.com/add-properties)
+- Flat-fee MLS Houston: [Clever — Houston flat-fee MLS companies](https://listwithclever.com/flat-fee-mls-listing/texas/houston/), [Homecoin $149 Houston](https://homecoin.com/flat-fee-mls/houston-texas), [Flat Fee By YOU $95](https://www.flatfeebyyou.com/houston), [Houzeo Texas](https://www.houzeo.com/flat-fee-mls/texas)
+- Land.com network pricing: [Land.com advertise/listing plans](https://network.land.com/advertise-listing-plans/), [Discount Land Investing — where to list land 2025](https://discountlandinvesting.com/blogs/news/where-to-list-land-for-sale-in-2025-top-7-sites-ranked)
+- Ten-X auction model: [Ten-X — sell commercial real estate](https://www.ten-x.com/sell-commercial-real-estate), [How Ten-X auctions work](https://www.ten-x.com/knowledge-center/education/how-ten-x-auctions-work)
+- Sale timelines: [Auction Section — commercial property sale timeline in Texas](https://www.auctionsection.com/blog/commercial-property-sale-timeline/), [how long to sell land](https://www.auctionsection.com/blog/how-long-to-sell-land/)
+- Parcel records: [Redfin — 9001 C E King Pkwy](https://www.redfin.com/TX/Houston/9001-C-E-King-Pkwy-77044/home/108237544), [LoopNet property record](https://www.loopnet.com/property/9001-c-e-king-pkwy-houston-tx-77044/48201-0421930000069/), [HAR listing page](https://www.har.com/homedetail/9001-c-e-king-pkwy-houston-tx-77044/3036939), [HCAD property search](https://hcad.org/property-search/property-search)
