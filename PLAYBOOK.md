@@ -30,32 +30,32 @@ Commercial land in the Houston market typically takes **3–9 months** to sell. 
 
 ## 3. Budget: what everything costs
 
-### One-time setup (~$400–$950)
+### One-time setup (~$110–$430)
 
 | Item | Cost | Notes |
 |---|---|---|
-| Flat-fee MLS (HAR) | $150–$500 | See §4. Confirm the plan covers **Lots & Acreage / commercial land** before paying |
-| Property sign/banner, 4'×8' | $100–$250 | Phone + QR code to landing page. A parkway lot advertises itself 24/7 |
+| Flat-fee MLS (HAR) | **$95–$399** | Exact provider comparison in §4, step 5. **Never pick a %-at-close plan** — 0.5–1% at close is $7,500–$15,000 at this price |
+| Yard sign | **$0** | Already have it. Add a QR sticker (~$10 at any print shop) with the landing page URL + the AI receptionist number |
 | QR code | $0 | Any free generator → point at your landing page URL |
 | Domain (optional but recommended) | ~$12/yr | e.g. `cekingland.com` — cleaner for ads and the sign |
 | Craigslist listing | $5 | Houston → real estate by owner |
 | Landing page hosting | $0 | GitHub Pages (already built — see README) |
 | Drone/photos | $0 | You already have them |
 
-### Monthly (~$680–$1,990/mo)
+### Monthly (~$950–$1,830/mo)
 
 | Item | Cost | Notes |
 |---|---|---|
 | Crexi | **$0** | Free for owners. Do this first — best free commercial exposure |
-| LoopNet Silver | ~$89–$130/mo | Free tier is invisible to the public; Silver is the minimum real tier. Gold (~$500+) only if week 2 traffic disappoints |
-| Land.com network (Land.com + LandWatch + Land And Farm) | ~$60–$100/mo | 12M+ visits/mo across the network; land buyers specifically |
+| LoopNet Silver | **$131/mo** list price | CoStar doesn't publish pricing — quotes run **$89–$131/mo by market**, per-listing. Higher tiers: Gold $495–$649, Platinum $999–$1,249, Diamond $1,099–$2,499/mo — skip unless week-2 traffic flops; Silver is the right tier for one parcel |
+| Land.com network (one listing = Land.com + LandWatch + Land And Farm) | **~$90/mo** Standard | Single-listing Standard tier; sold by regional rep, so the exact quote comes on signup (published broker bundles run $7,140–$15,540/yr for 5–20 listings — not you). Premium/Signature placements cost several ×  more; Standard is fine |
 | Facebook Marketplace | $0 | Free; surprisingly strong for land |
 | Google Ads | ~$450–$900/mo | $15–$30/day — see §6 |
 | Meta (FB/IG) ads | ~$225–$600/mo | $7.50–$20/day — see §6 |
-| Formspree (lead form) | $0–$10/mo | Free = 50 leads/mo; $10 = 1,000/mo. At "hundreds of leads," pay the $10 |
+| Formspree (lead form) | $10/mo | Free = 50 leads/mo; $10 = 1,000/mo + auto-response. At "hundreds of leads," pay the $10 |
 | AI receptionist (calls + texts) | ~$45–$95/mo | Answers 24/7, qualifies, emails you transcripts — see §7 |
 
-**30-day total: roughly $1,150–$3,000 all-in.** Compare: a 5% broker commission at $1.4M is $70,000.
+**30-day total: roughly $1,100–$2,300 all-in.** Compare: a 5% broker commission at $1.4M is $70,000.
 
 ---
 
@@ -67,11 +67,22 @@ Do these in order — each later listing links back to the landing page.
 2. **Formspree → Google Sheets + email.** In Formspree: set notification email (agc8319@gmail.com), enable the Google Sheets integration. Every lead lands in a spreadsheet automatically — that's your CRM, zero effort.
 3. **Gmail auto-reply filter.** Gmail → Settings → Filters → matches `LEAD — 9001` → apply label "King Pkwy Leads" + star. Set a Gmail template ("info pack" reply with survey + photos attached) so responding takes one click. Vacation-responder-style instant auto-reply is optional; a fast personal reply converts better.
 4. **Crexi (free).** crexi.com → Add Property → Land. Full description (§5), all photos, survey PDF, price. Link the landing page in the description.
-5. **Flat-fee MLS.** Pick a Texas flat-fee broker that lists land on HAR — e.g. Homecoin (~$149), Flat Fee By YOU (~$95, Houston-local), Houzeo (~$399 tiers). **Call first and confirm: (a) they list Lots & Acreage/commercial land on HAR, (b) how many photos, (c) that you can offer a buyer-agent co-op of 2.5–3%.** The co-op is what makes the MLS listing work — it deputizes every buyer's agent in Houston as your sales force. You'll sign a limited-service listing agreement with their broker; you remain the negotiator.
-6. **LoopNet Silver.** Sign up as owner, pick Silver for this one listing. Same description + photos.
-7. **Land.com network.** One Standard listing (~$90/mo) syndicates across Land.com, LandWatch, Land And Farm.
+5. **Flat-fee MLS on HAR — the exact options.** Your parcel goes in HAR's **Lots & Acreage** class, which syndicates to har.com (the dominant Houston property portal), Zillow, Realtor.com, and Redfin — and puts you in front of every buyer's agent in the MLS.
+
+   | Provider | Price | Terms | Land? |
+   |---|---|---|---|
+   | **Flat Fee By YOU** | **$95** | Houston-local broker | Confirm by phone |
+   | **Homecoin** | **$149** | 12-month listing, max photos, 100% online | Confirm by phone |
+   | **Flat Fee Discount Realty** | quote | — | **Explicitly lists vacant lots / land / acreage** |
+   | **Houzeo Bronze** | **$399** | 6-month listing, 24 photos, no closing fee | Yes (selected markets) |
+
+   ⚠️ **Only flat plans.** Houzeo Silver ($449 + 0.5% at close) and Gold ($479 + 1% at close) look cheap but cost **$7,500–$15,000 extra** at your price. Any plan with a percentage or "minimum commission at closing" is a trap here.
+
+   **Confirm on the phone before paying:** (a) Lots & Acreage / commercial land accepted on HAR, (b) photo count, (c) you can offer a 2.5–3% buyer-agent co-op, (d) zero fees at closing. Bonus question: can they also syndicate to **HAR's Commercial Gateway** (HAR's separate commercial platform — normally a $195/quarter pro membership owners can't buy directly; some commercial-savvy flat-fee brokers include it, and that's where Houston's commercial agents search). You'll sign a limited-service listing agreement with their broker; you remain the negotiator.
+6. **LoopNet Silver — $131/mo list ($89–$131 by market).** Sign up as owner, pick Silver for this one listing; it's quoted per-listing on a sales call, so push back toward the low end. Same description + photos. Skip Gold ($495+) unless week-2 traffic disappoints.
+7. **Land.com network — Standard, ~$90/mo.** One listing covers Land.com + LandWatch + Land And Farm (12M+ visits/mo combined). Single listings are quoted by a regional rep at signup; Standard placement is sufficient — Premium/Signature just buy a higher slot on the same pages.
 8. **Free extras (30 min total):** Facebook Marketplace, Craigslist Houston ($5), Zillow FSBO (list as land/lot). Each links to the landing page.
-9. **Sign on the property (Day 2–3).** Local sign shop or 48hourprint-style banner: "5 ACRES COMMERCIAL — FOR SALE — (phone) — QR". Drive-by buyers on a parkway are real buyers.
+9. **Update the existing sign (Day 2–3).** You already have the sign — make sure it shows the AI receptionist number and add a QR sticker (~$10 at any print shop) pointing at the landing page. Drive-by buyers on a parkway are real buyers, and the QR turns them into logged leads instead of missed calls.
 10. **Open title early.** Pick a title company (any major: Stewart, Fidelity, Alamo) and tell them a contract is coming on this parcel. Costs nothing; saves 1–2 weeks at contract time. Ask them for the Texas REALTORS *Commercial Contract — Unimproved Property* form or have a real-estate attorney (flat fee ~$750–$1,500) ready to paper the deal. Worth it on a seven-figure FSBO.
 
 ---
@@ -178,7 +189,7 @@ Flow: **Ad/listing/sign → landing page or AI number → Formspree/transcript �
 - [ ] Sign up for the AI receptionist (§7 — Rosie ~$49/mo or Goodcall ~$45/mo), load the call script, put its number in `index.html` (2 places), on the sign, and on every listing
 - [ ] Create Formspree form ($10/mo plan for volume + auto-response), paste ID into `index.html`, connect Google Sheets
 - [ ] Enable GitHub Pages (README) — landing page live
-- [ ] Order sign; generate QR code
+- [ ] Add QR sticker + AI receptionist number to the existing sign
 - [ ] Post: Crexi → flat-fee MLS → LoopNet Silver → Land.com → Marketplace/Craigslist/Zillow
 - [ ] Launch Google + Meta ads
 - [ ] Email 15–20 brokers with co-op offer; letters to adjacent owners
@@ -188,10 +199,11 @@ Flow: **Ad/listing/sign → landing page or AI number → Formspree/transcript �
 
 ## Sources
 
-- LoopNet pricing tiers: [LoopNet Silver plan](https://www.loopnet.com/solutions/ad-packages/silver-listing-plan), [LoopNet help center — pricing options](https://broker-owner-loopnet-help-center.helpscoutdocs.com/article/769-what-are-the-pricing-options-on-loopnet), [RentalRealEstate LoopNet review](https://rentalrealestate.com/tools/loopnet/)
+- LoopNet pricing tiers: [SoftwareFinder — LoopNet pricing](https://softwarefinder.com/property-management-software/loopnet) (Silver $131, Gold $495, Platinum $999, Diamond $1,099+), [RealEstateStackHub — LoopNet 2026](https://realestatestackhub.com/directory/loopnet), [LoopNet ad packages comparison](https://www.loopnet.com/solutions/ad-packages/comparison), [LoopNet help center — pricing options](https://broker-owner-loopnet-help-center.helpscoutdocs.com/article/769-what-are-the-pricing-options-on-loopnet)
 - Crexi free owner listings: [Crexi](https://www.crexi.com/), [Crexi add properties](https://www.crexi.com/add-properties)
-- Flat-fee MLS Houston: [Clever — Houston flat-fee MLS companies](https://listwithclever.com/flat-fee-mls-listing/texas/houston/), [Homecoin $149 Houston](https://homecoin.com/flat-fee-mls/houston-texas), [Flat Fee By YOU $95](https://www.flatfeebyyou.com/houston), [Houzeo Texas](https://www.houzeo.com/flat-fee-mls/texas)
-- Land.com network pricing: [Land.com advertise/listing plans](https://network.land.com/advertise-listing-plans/), [Discount Land Investing — where to list land 2025](https://discountlandinvesting.com/blogs/news/where-to-list-land-for-sale-in-2025-top-7-sites-ranked)
+- Flat-fee MLS Houston: [Homecoin $149 Houston (12-mo, max photos)](https://homecoin.com/flat-fee-mls/houston-texas), [Flat Fee By YOU $95](https://www.flatfeebyyou.com/houston), [Houzeo pricing — Bronze $399 / Silver $449+0.5% / Gold $479+1%](https://www.houzeo.com/flat-fee-mls/texas), [Flat Fee Discount Realty Houston — lists lots/land/acreage](https://flatfeediscountrealty.com/houston/), [Clever — Houston flat-fee MLS companies](https://listwithclever.com/flat-fee-mls-listing/texas/houston/)
+- HAR Commercial Gateway: [Commercial Gateway FAQ — $195/quarter membership](https://www.harconnect.com/commercial-gateway-frequently-asked-questions/), [HAR MLS subscriber fees](https://www.har.com/mlsfees)
+- Land.com network pricing: [Land.com advertise/listing plans](https://network.land.com/advertise-listing-plans/) (single-listing quotes via regional rep), [Discount Land Investing — Standard from ~$90/mo](https://discountlandinvesting.com/blogs/news/where-to-list-land-for-sale-in-2025-top-7-sites-ranked), [Landydandy 2026 comparison — broker bundles $7,140–$15,540/yr](https://landydandy.com/best-place-to-list-your-land)
 - Ten-X auction model: [Ten-X — sell commercial real estate](https://www.ten-x.com/sell-commercial-real-estate), [How Ten-X auctions work](https://www.ten-x.com/knowledge-center/education/how-ten-x-auctions-work)
 - Sale timelines: [Auction Section — commercial property sale timeline in Texas](https://www.auctionsection.com/blog/commercial-property-sale-timeline/), [how long to sell land](https://www.auctionsection.com/blog/how-long-to-sell-land/)
 - AI answering services: [Upfirst — best AI answering services 2026](https://upfirst.ai/blog/best-ai-answering-services), [Allo — AI answering services guide](https://www.withallo.com/blog/best-ai-answering-services-guide), [Dapta — AI answering service cost 2026](https://dapta.ai/blog-posts/ai-answering-service-cost/)
