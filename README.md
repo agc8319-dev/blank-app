@@ -17,9 +17,9 @@ For-sale-by-owner marketing kit for a 5.0-acre (217,800 SF) commercial parcel. L
 The checklist also sits in a comment at the top of the file:
 
 1. **Formspree ID** — free account at [formspree.io](https://formspree.io) → New Form → copy the ID into the form `action`. Until then, the form falls back to opening the visitor's email app (no lead is lost, but Formspree is what makes it hands-off).
-2. **Phone number** — `(XXX) XXX-XXXX` and `+1XXXXXXXXXX` (2 spots each). A free Google Voice number keeps the personal cell private.
+2. **Phone number** — `(XXX) XXX-XXXX` and `+1XXXXXXXXXX` (2 spots each). Use the number from your AI receptionist (Rosie ~$49/mo or Goodcall ~$45/mo — PLAYBOOK §7) so every call and text is answered 24/7 and emailed to you as a qualified lead.
 3. **Photos** — drop drone shots into a `photos/` folder and swap the six gallery placeholder tiles for `<img>` tags.
-4. **[CONFIRM] fields** — utilities, road frontage, flood status in the Parcel Details list.
+4. **Road frontage + flood zone** — currently say "per survey / info pack" (safe to publish as-is). Replace with real figures once you check the survey and [FEMA's flood map](https://msc.fema.gov/portal/search).
 
 ## Everything else
 

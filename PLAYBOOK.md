@@ -53,8 +53,9 @@ Commercial land in the Houston market typically takes **3–9 months** to sell. 
 | Google Ads | ~$450–$900/mo | $15–$30/day — see §6 |
 | Meta (FB/IG) ads | ~$225–$600/mo | $7.50–$20/day — see §6 |
 | Formspree (lead form) | $0–$10/mo | Free = 50 leads/mo; $10 = 1,000/mo. At "hundreds of leads," pay the $10 |
+| AI receptionist (calls + texts) | ~$45–$95/mo | Answers 24/7, qualifies, emails you transcripts — see §7 |
 
-**30-day total: roughly $1,100–$2,900 all-in.** Compare: a 5% broker commission at $1.4M is $70,000.
+**30-day total: roughly $1,150–$3,000 all-in.** Compare: a 5% broker commission at $1.4M is $70,000.
 
 ---
 
@@ -83,7 +84,7 @@ Do these in order — each later listing links back to the landing page.
 ### Full description (~190 words)
 > Rare 5.0-acre (217,800 SF) commercial tract with direct frontage on C E King Parkway in the fast-growing Sheldon / Lake Houston corridor of northeast Houston. No zoning — HCAD-classified Commercial (General) — making the site a blank canvas for truck parking, outdoor storage, retail pad, industrial service, self-storage, or build-to-suit. Minutes from Beltway 8 (Sam Houston Tollway) and US-90 with straight-shot access to downtown Houston, and positioned near the Generation Park growth corridor driving some of the strongest commercial absorption in the metro.
 >
-> Survey in hand. A 2014 manufactured home (3/2, 1,216 SF) on site can convey or be removed — buyer's choice. Utilities: [FILL IN — water/sewer/electric]. [FILL IN] feet of road frontage.
+> Survey in hand. A 2014 manufactured home (3/2, 1,216 SF) on site can convey or be removed — buyer's choice. Utilities in place: electricity on site, public water (city/MUD), private well, and septic system. Road frontage per survey — full info pack available on request.
 >
 > Priced at $1,500,000 ($6.89/SF · $300K/acre). Seller is motivated, title-ready, and prioritizing speed and certainty of close — cash buyers can close in 2–3 weeks. All serious offers answered within 24 hours. Buyer-agent co-op offered. Full info pack (survey, aerials, utility details) at [landing page URL] or (phone).
 
@@ -116,14 +117,34 @@ Send 15–20 Houston industrial/land brokers (Colliers, NAI Partners, Cushman la
 
 ---
 
-## 7. Hands-off lead machine
+## 7. Hands-off lead machine (AI screener included)
 
-Flow: **Ad/listing → landing page → Formspree → Google Sheet + Gmail label → one-click templated reply.**
+### Phone & text: AI receptionist (~$45–$95/mo)
+
+Sign up for one of these, load the qualification script below, and put **the number they give you** on the landing page, the sign, and every listing. Every call gets answered 24/7, qualified, and emailed to you as a transcript — texts too:
+
+| Service | Cost | Why |
+|---|---|---|
+| **Rosie** (heyrosie.com) | ~$49/mo | Flat-rate, easy setup, handles texts; built for small business |
+| **Goodcall** | ~$45/mo/user | Unlimited AI answering + integrations |
+| **Smith.ai AI Receptionist** | ~$95/mo (~60 calls) | Most polished; can escalate to human receptionists |
+
+**Script to load into the AI:** *"Thanks for calling about the 5-acre commercial property on C E King Parkway in Houston. Price is $1.5 million, that's 217,800 square feet, no zoning, utilities on site, survey ready, and the seller can close fast. Can I get your name, email, and phone? Are you a developer, investor, owner-user, or a broker with a buyer? What's your timeline and how would you fund the purchase? I'll have the info pack — survey, aerials, and details — sent to you today, and the seller returns serious inquiries within 24 hours."*
+
+Set the AI to **transfer live** (or text you instantly) when a caller identifies as a developer, owner-user, or broker with a buyer — those are the calls worth taking in person. Everyone else gets the info pack automatically.
+
+### Email: two free automations
+
+- **Gmail filter auto-reply:** Settings → Filters → matches `LEAD — 9001` → apply label "King Pkwy Leads" **+ "Send template"** with your info-pack reply (survey + 3 best aerials + HCAD printout attached, restate price, offer a site-walk slot). Native Gmail, $0, fully automatic.
+- **Formspree auto-response** (included on the $10/mo plan): instantly sends every form submitter the info-pack link.
+
+### The pipeline
+
+Flow: **Ad/listing/sign → landing page or AI number → Formspree/transcript → Google Sheet + Gmail label → auto-reply already sent.**
 
 - Every lead auto-logs to the Sheet with name/phone/email/buyer-type/message. That's the CRM.
-- The `buyer_type` dropdown pre-qualifies: prioritize *Developer*, *Owner-user*, and *Broker with buyer*; batch-reply to *Investor* (mostly discount hunters at this price point).
-- Reply template (save as Gmail template): attach survey + 3 best aerials + HCAD printout, restate price and "offers answered in 24 hours," offer a site-walk slot.
-- 10 minutes, twice a day: open the label, one-click reply, log any phone calls in the Sheet. That's the entire manual workload.
+- The `buyer_type` dropdown (and the AI's same question on calls) pre-qualifies: prioritize *Developer*, *Owner-user*, and *Broker with buyer*; batch-handle *Investor* (mostly discount hunters at this price point).
+- Manual workload: ~10 minutes twice a day — scan the Sheet and label, personally call the day's qualified leads. Everything else already happened automatically.
 
 ---
 
@@ -153,9 +174,9 @@ Flow: **Ad/listing → landing page → Formspree → Google Sheet + Gmail label
 ## 10. This week's checklist
 
 - [ ] Print HCAD record for account 0421930000069 (verify the $1.25M appraisal figure)
-- [ ] Fill the [CONFIRM] blanks in `index.html` + §5 copy: utilities, road frontage, flood status
-- [ ] Add the lead phone number in `index.html` (2 places) — a free Google Voice number keeps Dad's cell private and forwards calls/texts
-- [ ] Create Formspree form, paste ID into `index.html`, connect Google Sheets
+- [ ] Pull the survey: note exact road frontage; look up flood zone at [msc.fema.gov](https://msc.fema.gov/portal/search) (search the address) — then replace the "per survey / info pack" lines in `index.html` and §5 with real figures
+- [ ] Sign up for the AI receptionist (§7 — Rosie ~$49/mo or Goodcall ~$45/mo), load the call script, put its number in `index.html` (2 places), on the sign, and on every listing
+- [ ] Create Formspree form ($10/mo plan for volume + auto-response), paste ID into `index.html`, connect Google Sheets
 - [ ] Enable GitHub Pages (README) — landing page live
 - [ ] Order sign; generate QR code
 - [ ] Post: Crexi → flat-fee MLS → LoopNet Silver → Land.com → Marketplace/Craigslist/Zillow
@@ -173,4 +194,5 @@ Flow: **Ad/listing → landing page → Formspree → Google Sheet + Gmail label
 - Land.com network pricing: [Land.com advertise/listing plans](https://network.land.com/advertise-listing-plans/), [Discount Land Investing — where to list land 2025](https://discountlandinvesting.com/blogs/news/where-to-list-land-for-sale-in-2025-top-7-sites-ranked)
 - Ten-X auction model: [Ten-X — sell commercial real estate](https://www.ten-x.com/sell-commercial-real-estate), [How Ten-X auctions work](https://www.ten-x.com/knowledge-center/education/how-ten-x-auctions-work)
 - Sale timelines: [Auction Section — commercial property sale timeline in Texas](https://www.auctionsection.com/blog/commercial-property-sale-timeline/), [how long to sell land](https://www.auctionsection.com/blog/how-long-to-sell-land/)
+- AI answering services: [Upfirst — best AI answering services 2026](https://upfirst.ai/blog/best-ai-answering-services), [Allo — AI answering services guide](https://www.withallo.com/blog/best-ai-answering-services-guide), [Dapta — AI answering service cost 2026](https://dapta.ai/blog-posts/ai-answering-service-cost/)
 - Parcel records: [Redfin — 9001 C E King Pkwy](https://www.redfin.com/TX/Houston/9001-C-E-King-Pkwy-77044/home/108237544), [LoopNet property record](https://www.loopnet.com/property/9001-c-e-king-pkwy-houston-tx-77044/48201-0421930000069/), [HAR listing page](https://www.har.com/homedetail/9001-c-e-king-pkwy-houston-tx-77044/3036939), [HCAD property search](https://hcad.org/property-search/property-search)
