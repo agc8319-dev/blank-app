@@ -7,45 +7,43 @@ Built for live-selling intake: scan, glance, paste, next slab.
 
 ## Setup
 
-1. Install the requirements
+```
+$ ./run.sh
+```
 
-   ```
-   $ pip install -r requirements.txt
-   ```
+That creates a virtualenv, installs everything, and launches the app. Paste
+your PSA token into the sidebar when it opens — done.
 
-2. Get a PSA API token
-
-   Generate one at [psacard.com/publicapi](https://www.psacard.com/publicapi).
-   Tokens don't expire, but you can regenerate at any time.
-
-3. Add the token
-
-   ```
-   $ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
-   ```
-
-   Paste your token into that file. It's gitignored. Alternatively set the
-   `PSA_API_TOKEN` environment variable, or paste the token into the sidebar
-   for a single session (it is never written to disk).
-
-4. Run the app
-
-   ```
-   $ streamlit run streamlit_app.py
-   ```
+Get a token at [psacard.com/publicapi](https://www.psacard.com/publicapi).
+Tokens don't expire. To avoid re-pasting it each session, put it in
+`.streamlit/secrets.toml` (gitignored, created for you on first run) or set the
+`PSA_API_TOKEN` environment variable.
 
 ## Using it
 
-A USB barcode scanner behaves like a keyboard: it types the cert number and
-presses Enter. The scan box submits on Enter and clears itself, so you can work
-through a stack of slabs without touching the mouse.
+### Bulk — the fast path
 
-The input also accepts a pasted `psacard.com/cert/...` URL or a bare cert
-number.
+Scan a whole stack into the **Bulk** tab, one cert per line. A scanner sends
+Enter after each read, so you just keep scanning until the box is full, then
+hit **Look up all** once.
 
-Each successful lookup shows the card details and four query phrasings, broad
-to narrow. Each has a copy button and an **Open ↗** link. Start with the
-standard phrasing; fall back to the broader ones if Card Ladder doesn't match.
+Before it runs, it tells you how many certs it found, how many are already
+cached (free), and how many PSA calls the batch will actually cost — so a
+50-slab stack never surprises you against a 100-call daily limit. Duplicates
+and junk lines are dropped automatically.
+
+You get back a table with every card, its query, and a clickable Card Ladder
+link, plus a CSV.
+
+### Single scan
+
+The **Scan** tab is for working one slab at a time. It submits on Enter and
+clears itself, so you can scan continuously without the mouse. It accepts a
+bare cert number or a pasted `psacard.com/cert/...` URL.
+
+Each lookup shows four query phrasings, broad to narrow, each with a copy
+button and an **Open ↗** link. Start with the standard phrasing; fall back to
+the broader ones if Card Ladder doesn't match.
 
 ## The PSA quota
 
@@ -60,21 +58,27 @@ Note: PSA's public API returns `TotalPopulation` and `PopulationHigher` as
 `null`, so pop counts aren't available here — check the pop report in Card
 Ladder instead.
 
-## Card Ladder templates
+## Card Ladder links
 
-Card Ladder has no public API, and their site and help centre were unreachable
-from the environment this was built in, so the query grammar and search URL
-could not be verified. Both are **editable templates** in the sidebar rather
-than hard-coded values:
+Card Ladder has no public API, and their site was unreachable from the
+environment this was built in, so the search URL could not be verified at build
+time. The app works it out on your machine instead — two ways, both one-time
+and both saved to disk:
 
-- **Query template** — default `{year} {brand} {variety} {subject} #{card_number}`.
-  Available placeholders: `{year} {brand} {variety} {subject} {card_number}
-  {grade} {category} {attributes} {cert_number}`.
-- **Search URL template** — default `https://www.cardladder.com/search?q={query}`.
-  If Card Ladder's real search URL differs, correct it here once.
+- **Paste any Card Ladder search URL** into the sidebar. Search for anything,
+  copy the address bar, paste. The app finds whichever part holds the search
+  term and turns it into a template. Handles query strings (`?q=`, `?search=`,
+  any key), extra parameters, and path-based URLs.
+- **Auto-detect** probes a list of likely patterns and ranks them by what
+  actually responds, favouring a 2xx whose redirect keeps the search term.
 
-The copy-paste string works regardless; only the deep link depends on the URL
-template being right.
+The **query template** is editable in the sidebar too — default
+`{year} {brand} {variety} {subject} #{card_number}`, with `{year} {brand}
+{variety} {subject} {card_number} {grade} {category} {attributes}
+{cert_number}` available.
+
+Both persist in `data/scans.db`, so you set this once. The copy-paste string
+works regardless; only the deep link depends on the URL template.
 
 ## Layout
 
@@ -83,7 +87,9 @@ template being right.
 | `streamlit_app.py` | UI: scan form, result panel, history |
 | `psa_api.py` | PSA Public API client, response parsing, error mapping |
 | `card_ladder.py` | Query and deep-link builders |
-| `store.py` | SQLite cert cache, scan history, quota tracking |
+| `store.py` | SQLite cert cache, scan history, quota tracking, settings |
+| `detect.py` | Works out Card Ladder's search URL on your machine |
+| `run.sh` | One-command setup and launch |
 
 ## Scan history
 

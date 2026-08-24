@@ -1,4 +1,4 @@
-"""Scan a PSA slab, get the cert details, paste it straight into Card Ladder."""
+"""Scan PSA slabs, get Card Ladder-ready search strings. Single or in bulk."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import os
 import streamlit as st
 
 import card_ladder
+import detect
 import store
 from psa_api import (
     PSAAuthError,
@@ -33,9 +34,16 @@ def resolve_token() -> str:
         if secret:
             return str(secret).strip()
     except Exception:
-        # No secrets.toml present — fall through to the environment.
-        pass
+        pass  # No secrets.toml — fall through to the environment.
     return os.environ.get("PSA_API_TOKEN", "").strip()
+
+
+def query_template() -> str:
+    return store.get_setting("query_template", card_ladder.DEFAULT_QUERY_TEMPLATE)
+
+
+def url_template() -> str:
+    return store.get_setting("url_template", card_ladder.DEFAULT_URL_TEMPLATE)
 
 
 def fetch_cert(cert_number: str, token: str) -> tuple[PSACert, bool]:
@@ -50,195 +58,310 @@ def fetch_cert(cert_number: str, token: str) -> tuple[PSACert, bool]:
     return cert, False
 
 
+def process_cert(cert_number: str, token: str) -> tuple[PSACert, bool]:
+    """Look a cert up and log the scan. Raises PSAError subclasses on failure."""
+    cert, from_cache = fetch_cert(cert_number, token)
+    query = card_ladder.build_query(cert.to_dict(), query_template())
+    store.record_scan(cert.to_dict(), query)
+    return cert, from_cache
+
+
 # --- Sidebar ----------------------------------------------------------------
 
 with st.sidebar:
     st.header("Setup")
 
-    token = resolve_token()
-    if token:
+    if resolve_token():
         st.success("PSA token loaded", icon="✅")
     else:
         st.warning("No PSA token yet", icon="⚠️")
-        st.caption(
-            "Generate one at psacard.com/publicapi, then add it to "
-            "`.streamlit/secrets.toml` or paste it below for this session."
-        )
+        st.caption("Generate one at psacard.com/publicapi.")
     st.text_input(
         "PSA API token (session only)",
         type="password",
         key="token_override",
-        help="Kept in memory for this session only — never written to disk.",
+        help="Held in memory for this session only — never written to disk.",
     )
 
     used = store.usage_today()
+    remaining = max(FREE_TIER_DAILY_CALLS - used, 0)
     st.metric("PSA calls today", f"{used} / {FREE_TIER_DAILY_CALLS}")
     st.progress(min(used / FREE_TIER_DAILY_CALLS, 1.0))
     st.caption(f"{store.cached_cert_count()} certs cached — repeat scans are free.")
 
     st.divider()
-    st.subheader("Card Ladder")
-    st.caption(
-        "Card Ladder's query grammar and search URL could not be verified from "
-        "here, so both are editable. Tune them once against your account."
+    st.subheader("Card Ladder link")
+    st.caption(f"Current: `{url_template()}`")
+
+    pasted = st.text_input(
+        "Paste any Card Ladder search URL",
+        placeholder="https://www.cardladder.com/...",
+        help="Search for anything on Card Ladder, paste the address bar here. "
+        "The search term is detected and turned into a reusable template.",
     )
-    st.text_area(
+    if pasted:
+        derived = detect.derive_template_from_url(pasted)
+        if derived:
+            if derived != url_template():
+                store.set_setting("url_template", derived)
+                st.success("Saved.")
+                st.rerun()
+        else:
+            st.error("Couldn't find a search term in that URL.")
+
+    if st.button("Auto-detect instead", use_container_width=True):
+        with st.spinner("Probing Card Ladder…"):
+            st.session_state["probe"] = detect.probe_templates()
+
+    probe = st.session_state.get("probe")
+    if probe:
+        best = probe[0]
+        if best["score"] > 0:
+            st.success(f"Best match: HTTP {best['status']}")
+            if st.button(f"Use {best['template']}", use_container_width=True):
+                store.set_setting("url_template", best["template"])
+                del st.session_state["probe"]
+                st.rerun()
+        else:
+            st.warning("Nothing responded. Paste a URL above instead.")
+        with st.expander("All probe results"):
+            st.dataframe(
+                [
+                    {
+                        "Template": row["template"],
+                        "Status": row.get("status") or row.get("error", "—"),
+                        "Kept query": "yes" if row.get("kept_query") else "no",
+                    }
+                    for row in probe
+                ],
+                hide_index=True,
+                use_container_width=True,
+            )
+
+    st.divider()
+    current_query_template = st.text_area(
         "Query template",
-        value=card_ladder.DEFAULT_QUERY_TEMPLATE,
-        key="query_template",
+        value=query_template(),
         height=68,
         help="Placeholders: {year} {brand} {variety} {subject} {card_number} "
         "{grade} {category} {attributes} {cert_number}",
     )
-    st.text_input("Search URL template", value=card_ladder.DEFAULT_URL_TEMPLATE, key="url_template")
+    if current_query_template != query_template():
+        store.set_setting("query_template", current_query_template)
+        st.rerun()
 
-    st.divider()
     if st.button("Clear cert cache", use_container_width=True):
         store.clear_cert_cache()
         st.toast("Cert cache cleared")
 
 
-# --- Scan -------------------------------------------------------------------
+# --- Tabs -------------------------------------------------------------------
 
 st.title("🏈 Slab Scanner")
-st.caption("Scan a PSA cert barcode → verified card details → paste into Card Ladder.")
+scan_tab, bulk_tab, history_tab = st.tabs(["Scan", "Bulk", "History"])
 
-with st.form("scan", clear_on_submit=True):
-    columns = st.columns([4, 1])
-    raw_input = columns[0].text_input(
-        "Cert number",
-        placeholder="Scan the slab barcode or type the cert number, then press Enter",
+
+with scan_tab:
+    st.caption("Scan a slab barcode, press Enter, repeat. The box clears itself.")
+
+    with st.form("scan", clear_on_submit=True):
+        columns = st.columns([4, 1])
+        raw_input = columns[0].text_input(
+            "Cert number",
+            placeholder="Scan the barcode or type a cert number, then press Enter",
+            label_visibility="collapsed",
+        )
+        submitted = columns[1].form_submit_button(
+            "Look up", use_container_width=True, type="primary"
+        )
+
+    if submitted:
+        cert_number = normalize_cert_number(raw_input)
+        if not cert_number:
+            st.error("No cert number found in that input.")
+        elif not resolve_token():
+            st.error("Add a PSA API token in the sidebar first.")
+        else:
+            try:
+                cert, from_cache = process_cert(cert_number, resolve_token())
+            except PSARateLimitError as exc:
+                st.error(f"{exc} Cached certs still work.")
+            except (PSAAuthError, PSAError) as exc:
+                message = str(exc)
+                st.warning(message) if isinstance(exc, PSANotFoundError) else st.error(message)
+            else:
+                st.session_state["current"] = cert.to_dict()
+                st.session_state["from_cache"] = from_cache
+
+    current = st.session_state.get("current")
+    if current:
+        cert = PSACert(**current)
+        st.divider()
+
+        header, badge = st.columns([5, 1])
+        header.subheader(cert.display_name)
+        if cert.grade_label:
+            badge.metric("Grade", cert.grade_label)
+        if st.session_state.get("from_cache"):
+            st.caption("From cache — no PSA call used.")
+
+        left, right = st.columns([1, 2])
+        with left:
+            if cert.image_url:
+                try:
+                    st.image(cert.image_url, use_container_width=True)
+                except Exception:
+                    st.caption("Image unavailable.")
+            else:
+                st.caption("No image returned for this cert.")
+
+        with right:
+            details = {
+                "Cert": cert.cert_number,
+                "Player": cert.subject,
+                "Year": cert.year,
+                "Brand": cert.brand,
+                "Set / parallel": cert.variety,
+                "Card #": cert.card_number,
+                "Sport": cert.category,
+                "Attributes": cert.attributes,
+            }
+            if cert.autograph_grade:
+                details["Auto grade"] = cert.autograph_grade
+            st.table(
+                {"Field": list(details), "Value": [value or "—" for value in details.values()]}
+            )
+
+        st.markdown("#### Paste into Card Ladder")
+        for label, query in card_ladder.query_variants(current, query_template()).items():
+            query_column, link_column = st.columns([4, 1])
+            with query_column:
+                st.caption(label)
+                st.code(query, language=None)
+            with link_column:
+                st.caption("​")
+                st.link_button(
+                    "Open ↗",
+                    card_ladder.build_url(query, url_template()),
+                    use_container_width=True,
+                )
+
+
+with bulk_tab:
+    st.caption(
+        "Scan a whole stack into the box below — one cert per line. Scanners "
+        "send Enter after each, so just keep scanning, then run them all at once."
+    )
+
+    pasted_certs = st.text_area(
+        "Cert numbers",
+        height=200,
+        placeholder="12345678\n87654321\nhttps://www.psacard.com/cert/11223344",
         label_visibility="collapsed",
     )
-    submitted = columns[1].form_submit_button("Look up", use_container_width=True, type="primary")
 
-if submitted:
-    cert_number = normalize_cert_number(raw_input)
-    if not cert_number:
-        st.error("No cert number found in that input.")
-    elif not resolve_token():
-        st.error("Add a PSA API token in the sidebar first.")
-    else:
-        try:
-            cert, from_cache = fetch_cert(cert_number, resolve_token())
-        except PSARateLimitError as exc:
-            st.error(f"{exc} Cached certs still work.")
-        except PSAAuthError as exc:
-            st.error(str(exc))
-        except PSANotFoundError as exc:
-            st.warning(str(exc))
-        except PSAError as exc:
-            st.error(str(exc))
-        else:
-            query = card_ladder.build_query(cert.to_dict(), st.session_state["query_template"])
-            store.record_scan(cert.to_dict(), query)
-            st.session_state["current"] = cert.to_dict()
-            st.session_state["from_cache"] = from_cache
+    cert_numbers: list[str] = []
+    for line in pasted_certs.splitlines():
+        normalized = normalize_cert_number(line)
+        if normalized and normalized not in cert_numbers:
+            cert_numbers.append(normalized)
 
+    if cert_numbers:
+        already_cached = store.cached_cert_numbers(cert_numbers)
+        needed = [number for number in cert_numbers if number not in already_cached]
+        stats = st.columns(3)
+        stats[0].metric("Certs", len(cert_numbers))
+        stats[1].metric("Cached (free)", len(already_cached))
+        stats[2].metric("API calls needed", len(needed))
 
-# --- Result -----------------------------------------------------------------
+        if len(needed) > remaining:
+            st.warning(
+                f"That needs {len(needed)} calls but only {remaining} remain today. "
+                "Cached certs still resolve; the rest will stop at the limit.",
+                icon="⚠️",
+            )
 
-current = st.session_state.get("current")
+        if st.button("Look up all", type="primary", disabled=not resolve_token()):
+            token = resolve_token()
+            progress = st.progress(0.0)
+            rows: list[dict] = []
+            for index, number in enumerate(cert_numbers, start=1):
+                try:
+                    cert, from_cache = process_cert(number, token)
+                except PSARateLimitError as exc:
+                    st.error(f"Stopped at {number}: {exc}")
+                    break
+                except PSAError as exc:
+                    rows.append({"Cert": number, "Card": "—", "Error": str(exc)})
+                else:
+                    query = card_ladder.build_query(cert.to_dict(), query_template())
+                    rows.append(
+                        {
+                            "Cert": cert.cert_number,
+                            "Card": cert.display_name,
+                            "Grade": cert.grade_label,
+                            "Query": query,
+                            "Card Ladder": card_ladder.build_url(query, url_template()),
+                            "Source": "cache" if from_cache else "PSA",
+                            "Error": "",
+                        }
+                    )
+                progress.progress(index / len(cert_numbers))
+            progress.empty()
+            st.session_state["bulk_rows"] = rows
 
-if current:
-    cert = PSACert(**current)
-    st.divider()
-
-    header, badge = st.columns([5, 1])
-    header.subheader(cert.display_name)
-    if cert.grade_label:
-        badge.metric("Grade", cert.grade_label)
-
-    if st.session_state.get("from_cache"):
-        st.caption("From cache — no PSA call used.")
-
-    left, right = st.columns([1, 2])
-
-    with left:
-        if cert.image_url:
-            try:
-                st.image(cert.image_url, use_container_width=True)
-            except Exception:
-                st.caption("Image unavailable.")
-        else:
-            st.caption("No image returned for this cert.")
-
-    with right:
-        details = {
-            "Cert": cert.cert_number,
-            "Player": cert.subject,
-            "Year": cert.year,
-            "Brand": cert.brand,
-            "Set / parallel": cert.variety,
-            "Card #": cert.card_number,
-            "Sport": cert.category,
-            "Attributes": cert.attributes,
-            "Label": cert.label_type,
-        }
-        if cert.autograph_grade:
-            details["Auto grade"] = cert.autograph_grade
-        st.table({"Field": list(details), "Value": [value or "—" for value in details.values()]})
-
-    st.markdown("#### Paste into Card Ladder")
-    st.caption("Hover a box and hit the copy icon. Start broad if the exact string misses.")
-
-    variants = card_ladder.query_variants(current, st.session_state["query_template"])
-    url_template = st.session_state["url_template"]
-
-    for label, query in variants.items():
-        query_column, link_column = st.columns([4, 1])
-        with query_column:
-            st.caption(label)
-            st.code(query, language=None)
-        with link_column:
-            st.caption("​")
-            st.link_button("Open ↗", card_ladder.build_url(query, url_template), use_container_width=True)
-
-    if not cert.total_population:
-        st.info(
-            "PSA's public API returns population fields as null, so pop counts "
-            "aren't available here — check the pop report on Card Ladder.",
-            icon="ℹ️",
+    bulk_rows = st.session_state.get("bulk_rows")
+    if bulk_rows:
+        failures = [row for row in bulk_rows if row.get("Error")]
+        st.success(f"{len(bulk_rows) - len(failures)} resolved, {len(failures)} failed.")
+        st.dataframe(
+            bulk_rows,
+            hide_index=True,
+            use_container_width=True,
+            column_config={
+                "Card Ladder": st.column_config.LinkColumn("Card Ladder", display_text="Open ↗")
+            },
+        )
+        st.download_button(
+            "Download CSV",
+            data=store.scans_to_csv(store.list_scans(limit=len(bulk_rows))),
+            file_name="slab-batch.csv",
+            mime="text/csv",
         )
 
 
-# --- History ----------------------------------------------------------------
-
-st.divider()
-st.markdown("#### Scan history")
-
-rows = store.list_scans()
-if not rows:
-    st.caption("Nothing scanned yet.")
-else:
-    st.dataframe(
-        [
-            {
-                "Cert": row["cert_number"],
-                "Card": " ".join(
-                    part
-                    for part in [row["year"], row["brand"], row["variety"], row["subject"]]
-                    if part
-                ),
-                "#": row["card_number"],
-                "Grade": row["grade"],
-                "Query": row["query"],
-                "Scanned": row["scanned_at"],
-            }
-            for row in rows
-        ],
-        use_container_width=True,
-        hide_index=True,
-    )
-
-    actions = st.columns([2, 2, 3])
-    actions[0].download_button(
-        "Download CSV",
-        data=store.scans_to_csv(rows),
-        file_name="slab-scans.csv",
-        mime="text/csv",
-        use_container_width=True,
-    )
-    if actions[1].button("Clear history", use_container_width=True):
-        store.clear_scans()
-        st.rerun()
+with history_tab:
+    rows = store.list_scans()
+    if not rows:
+        st.caption("Nothing scanned yet.")
+    else:
+        st.dataframe(
+            [
+                {
+                    "Cert": row["cert_number"],
+                    "Card": " ".join(
+                        part
+                        for part in [row["year"], row["brand"], row["variety"], row["subject"]]
+                        if part
+                    ),
+                    "#": row["card_number"],
+                    "Grade": row["grade"],
+                    "Query": row["query"],
+                    "Scanned": row["scanned_at"],
+                }
+                for row in rows
+            ],
+            use_container_width=True,
+            hide_index=True,
+        )
+        actions = st.columns([2, 2, 4])
+        actions[0].download_button(
+            "Download CSV",
+            data=store.scans_to_csv(rows),
+            file_name="slab-scans.csv",
+            mime="text/csv",
+            use_container_width=True,
+        )
+        if actions[1].button("Clear history", use_container_width=True):
+            store.clear_scans()
+            st.rerun()

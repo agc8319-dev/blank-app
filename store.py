@@ -40,6 +40,7 @@ def _connect() -> sqlite3.Connection:
 
 
 def init_db() -> None:
+    """Create tables if absent. Safe to call on every run."""
     with _connect() as connection:
         connection.execute(
             """
@@ -177,3 +178,51 @@ def increment_usage() -> int:
             "SELECT calls FROM api_usage WHERE day = ?", (_today(),)
         ).fetchone()
     return row["calls"]
+
+
+# --- Persisted settings -----------------------------------------------------
+# Keeps the detected Card Ladder templates across restarts so the one-time
+# detection stays one-time.
+
+
+def _ensure_settings_table(connection: sqlite3.Connection) -> None:
+    connection.execute(
+        """
+        CREATE TABLE IF NOT EXISTS settings (
+            key   TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        )
+        """
+    )
+
+
+def get_setting(key: str, default: str = "") -> str:
+    with _connect() as connection:
+        _ensure_settings_table(connection)
+        row = connection.execute("SELECT value FROM settings WHERE key = ?", (key,)).fetchone()
+    return row["value"] if row else default
+
+
+def set_setting(key: str, value: str) -> None:
+    with _connect() as connection:
+        _ensure_settings_table(connection)
+        connection.execute(
+            """
+            INSERT INTO settings (key, value) VALUES (?, ?)
+            ON CONFLICT(key) DO UPDATE SET value = excluded.value
+            """,
+            (key, value),
+        )
+
+
+def cached_cert_numbers(cert_numbers: list[str]) -> set[str]:
+    """Which of these are already cached — used to preview bulk API cost."""
+    if not cert_numbers:
+        return set()
+    placeholders = ", ".join("?" for _ in cert_numbers)
+    with _connect() as connection:
+        rows = connection.execute(
+            f"SELECT cert_number FROM cert_cache WHERE cert_number IN ({placeholders})",
+            cert_numbers,
+        ).fetchall()
+    return {row["cert_number"] for row in rows}
