@@ -7,6 +7,7 @@ import os
 import streamlit as st
 
 import card_ladder
+import comps
 import detect
 import store
 from psa_api import (
@@ -246,6 +247,42 @@ with scan_tab:
                     use_container_width=True,
                 )
 
+        st.markdown("#### Comps")
+        serial = st.text_input(
+            "Serial / print run",
+            value=comps.find_serial(cert.attributes, cert.variety),
+            placeholder="e.g. 24/49 or /49",
+            help="Forced into the eBay search as a required token so results "
+            "can't drift onto a different parallel.",
+        )
+
+        warning = comps.thin_comp_warning(current, serial)
+        if warning:
+            st.warning(warning, icon="⚠️")
+
+        excluded = comps.sibling_exclusions(current)
+        comp_columns = st.columns(2)
+        comp_columns[0].link_button(
+            "eBay sold ↗",
+            comps.build_ebay_sold_url(current, serial, excluded),
+            use_container_width=True,
+        )
+        comp_columns[1].link_button(
+            "130point ↗", comps.POINT130_URL, use_container_width=True
+        )
+
+        st.caption("Paste into 130point:")
+        st.code(comps.build_point130_query(current, serial), language=None)
+
+        if excluded:
+            with st.expander(f"Excluding {len(excluded)} sibling parallels"):
+                st.caption(
+                    "eBay broadens a search that finds too few exact matches "
+                    "(\"Results matching fewer words\"), which is how a different "
+                    "parallel ends up looking like a comp. These are excluded:"
+                )
+                st.write(", ".join(excluded))
+
 
 with bulk_tab:
     st.caption(
@@ -302,6 +339,7 @@ with bulk_tab:
                             "Grade": cert.grade_label,
                             "Query": query,
                             "Card Ladder": card_ladder.build_url(query, url_template()),
+                            "eBay sold": comps.build_ebay_sold_url(cert.to_dict()),
                             "Source": "cache" if from_cache else "PSA",
                             "Error": "",
                         }
@@ -319,7 +357,10 @@ with bulk_tab:
             hide_index=True,
             use_container_width=True,
             column_config={
-                "Card Ladder": st.column_config.LinkColumn("Card Ladder", display_text="Open ↗")
+                "Card Ladder": st.column_config.LinkColumn(
+                    "Card Ladder", display_text="Open ↗"
+                ),
+                "eBay sold": st.column_config.LinkColumn("eBay sold", display_text="Solds ↗"),
             },
         )
         st.download_button(

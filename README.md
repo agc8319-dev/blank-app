@@ -45,6 +45,27 @@ Each lookup shows four query phrasings, broad to narrow, each with a copy
 button and an **Open ↗** link. Start with the standard phrasing; fall back to
 the broader ones if Card Ladder doesn't match.
 
+## Comps that don't drift
+
+eBay silently broadens a search that returns too few exact matches — the
+**"Results matching fewer words"** banner. That is how a search for a Field
+Pass /49 ends up showing an Old Glory /25 at a similar price, and two sales at
+the same number read as agreement when they are one data point and a
+coincidence.
+
+The **Comps** section over-constrains the search instead: key phrases quoted,
+the serial number forced in as a required token, and every sibling parallel
+from the same product family explicitly excluded. Exclusions go inline in the
+keyword string as `-term`, since eBay's `_ex_kw` parameter is widely reported
+as unreliable. The link opens sold and completed listings only.
+
+It also flags the card types where a single comp is least trustworthy — low
+serial runs, patches, autos — so a thin result doesn't get mistaken for a
+price.
+
+The expander lists exactly which parallels were excluded, so you can see what
+the search ruled out.
+
 ## The PSA quota
 
 The free tier allows roughly **100 calls per day** and returns no rate-limit
@@ -89,6 +110,7 @@ works regardless; only the deep link depends on the URL template.
 | `card_ladder.py` | Query and deep-link builders |
 | `store.py` | SQLite cert cache, scan history, quota tracking, settings |
 | `detect.py` | Works out Card Ladder's search URL on your machine |
+| `comps.py` | Over-constrained eBay sold + 130point comp searches |
 | `run.sh` | One-command setup and launch |
 
 ## Scan history
