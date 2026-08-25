@@ -226,3 +226,247 @@ def cached_cert_numbers(cert_numbers: list[str]) -> set[str]:
             cert_numbers,
         ).fetchall()
     return {row["cert_number"] for row in rows}
+
+
+# --- Shows and lots ---------------------------------------------------------
+
+LOT_FIELDS = [
+    "show_id", "position", "cert_number", "title", "serial", "cost_basis",
+    "comp_low", "comp_high", "comp_n", "comp_url", "cl_url", "comp_source",
+    "floor_override", "airtime_seconds", "notes", "status", "sold_price",
+]
+
+
+def _ensure_show_tables(connection: sqlite3.Connection) -> None:
+    connection.execute(
+        """
+        CREATE TABLE IF NOT EXISTS shows (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            name            TEXT NOT NULL,
+            scheduled_for   TEXT,
+            commission_pct  REAL NOT NULL DEFAULT 8.0,
+            payment_pct     REAL NOT NULL DEFAULT 2.9,
+            payment_flat    REAL NOT NULL DEFAULT 0.30,
+            comp_floor_pct  REAL NOT NULL DEFAULT 60.0,
+            created_at      TEXT NOT NULL
+        )
+        """
+    )
+    connection.execute(
+        """
+        CREATE TABLE IF NOT EXISTS lots (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            show_id         INTEGER NOT NULL,
+            position        INTEGER NOT NULL DEFAULT 0,
+            cert_number     TEXT,
+            title           TEXT,
+            serial          TEXT,
+            cost_basis      REAL DEFAULT 0,
+            comp_low        REAL DEFAULT 0,
+            comp_high       REAL DEFAULT 0,
+            comp_n          INTEGER DEFAULT 0,
+            comp_url        TEXT,
+            cl_url          TEXT,
+            comp_source     TEXT,
+            floor_override  REAL,
+            airtime_seconds INTEGER DEFAULT 45,
+            notes           TEXT,
+            status          TEXT DEFAULT 'pending',
+            sold_price      REAL,
+            FOREIGN KEY (show_id) REFERENCES shows(id) ON DELETE CASCADE
+        )
+        """
+    )
+    _add_column_if_missing(connection, "lots", "cl_url", "TEXT")
+    _add_column_if_missing(connection, "lots", "comp_source", "TEXT")
+
+
+def _add_column_if_missing(connection: sqlite3.Connection, table: str, column: str, ddl: str) -> None:
+    existing = {row["name"] for row in connection.execute(f"PRAGMA table_info({table})")}
+    if column not in existing:
+        connection.execute(f"ALTER TABLE {table} ADD COLUMN {column} {ddl}")
+
+
+def create_show(name: str, scheduled_for: str = "") -> int:
+    with _connect() as connection:
+        _ensure_show_tables(connection)
+        cursor = connection.execute(
+            "INSERT INTO shows (name, scheduled_for, created_at) VALUES (?, ?, ?)",
+            (name, scheduled_for, datetime.now(timezone.utc).isoformat(timespec="seconds")),
+        )
+        return int(cursor.lastrowid)
+
+
+def list_shows() -> list[dict[str, Any]]:
+    with _connect() as connection:
+        _ensure_show_tables(connection)
+        rows = connection.execute("SELECT * FROM shows ORDER BY id DESC").fetchall()
+    return [dict(row) for row in rows]
+
+
+def get_show(show_id: int) -> dict[str, Any] | None:
+    with _connect() as connection:
+        _ensure_show_tables(connection)
+        row = connection.execute("SELECT * FROM shows WHERE id = ?", (show_id,)).fetchone()
+    return dict(row) if row else None
+
+
+def update_show(show_id: int, **fields: Any) -> None:
+    allowed = {
+        "name", "scheduled_for", "commission_pct", "payment_pct",
+        "payment_flat", "comp_floor_pct",
+    }
+    updates = {key: value for key, value in fields.items() if key in allowed}
+    if not updates:
+        return
+    assignments = ", ".join(f"{key} = ?" for key in updates)
+    with _connect() as connection:
+        _ensure_show_tables(connection)
+        connection.execute(
+            f"UPDATE shows SET {assignments} WHERE id = ?", [*updates.values(), show_id]
+        )
+
+
+def delete_show(show_id: int) -> None:
+    with _connect() as connection:
+        _ensure_show_tables(connection)
+        connection.execute("DELETE FROM lots WHERE show_id = ?", (show_id,))
+        connection.execute("DELETE FROM shows WHERE id = ?", (show_id,))
+
+
+def list_lots(show_id: int) -> list[dict[str, Any]]:
+    with _connect() as connection:
+        _ensure_show_tables(connection)
+        rows = connection.execute(
+            "SELECT * FROM lots WHERE show_id = ? ORDER BY position, id", (show_id,)
+        ).fetchall()
+    return [dict(row) for row in rows]
+
+
+def add_lot(show_id: int, **fields: Any) -> int:
+    existing = list_lots(show_id)
+    values = {name: None for name in LOT_FIELDS}
+    values.update(
+        show_id=show_id,
+        position=len(existing),
+        cost_basis=0.0,
+        comp_low=0.0,
+        comp_high=0.0,
+        comp_n=0,
+        airtime_seconds=45,
+        status="pending",
+    )
+    values.update({key: value for key, value in fields.items() if key in LOT_FIELDS})
+    values["show_id"] = show_id
+
+    columns = ", ".join(LOT_FIELDS)
+    placeholders = ", ".join("?" for _ in LOT_FIELDS)
+    with _connect() as connection:
+        _ensure_show_tables(connection)
+        cursor = connection.execute(
+            f"INSERT INTO lots ({columns}) VALUES ({placeholders})",
+            [values[name] for name in LOT_FIELDS],
+        )
+        return int(cursor.lastrowid)
+
+
+def save_lots(show_id: int, rows: list[dict[str, Any]]) -> None:
+    """Persist an edited sheet: upsert by id, drop rows no longer present."""
+    keep_ids = [int(row["id"]) for row in rows if row.get("id") not in (None, "")]
+
+    with _connect() as connection:
+        _ensure_show_tables(connection)
+        if keep_ids:
+            placeholders = ", ".join("?" for _ in keep_ids)
+            connection.execute(
+                f"DELETE FROM lots WHERE show_id = ? AND id NOT IN ({placeholders})",
+                [show_id, *keep_ids],
+            )
+        else:
+            connection.execute("DELETE FROM lots WHERE show_id = ?", (show_id,))
+
+        for position, row in enumerate(rows):
+            values = {name: row.get(name) for name in LOT_FIELDS}
+            values["show_id"] = show_id
+            values["position"] = position
+            row_id = row.get("id")
+            if row_id in (None, ""):
+                columns = ", ".join(LOT_FIELDS)
+                marks = ", ".join("?" for _ in LOT_FIELDS)
+                connection.execute(
+                    f"INSERT INTO lots ({columns}) VALUES ({marks})",
+                    [values[name] for name in LOT_FIELDS],
+                )
+            else:
+                assignments = ", ".join(f"{name} = ?" for name in LOT_FIELDS)
+                connection.execute(
+                    f"UPDATE lots SET {assignments} WHERE id = ?",
+                    [*[values[name] for name in LOT_FIELDS], int(row_id)],
+                )
+
+
+def update_lot(lot_id: int, **fields: Any) -> None:
+    updates = {key: value for key, value in fields.items() if key in LOT_FIELDS}
+    if not updates:
+        return
+    assignments = ", ".join(f"{key} = ?" for key in updates)
+    with _connect() as connection:
+        _ensure_show_tables(connection)
+        connection.execute(
+            f"UPDATE lots SET {assignments} WHERE id = ?", [*updates.values(), lot_id]
+        )
+
+
+# --- Price book (Card Ladder export) ----------------------------------------
+
+
+def _ensure_pricebook_table(connection: sqlite3.Connection) -> None:
+    connection.execute(
+        """
+        CREATE TABLE IF NOT EXISTS pricebook (
+            id     INTEGER PRIMARY KEY AUTOINCREMENT,
+            name   TEXT NOT NULL,
+            price  REAL NOT NULL,
+            date   TEXT,
+            grade  TEXT
+        )
+        """
+    )
+
+
+def replace_pricebook(rows: list[dict[str, Any]], source: str) -> int:
+    """Replace the price book with a fresh import. Returns rows stored."""
+    with _connect() as connection:
+        _ensure_pricebook_table(connection)
+        connection.execute("DELETE FROM pricebook")
+        connection.executemany(
+            "INSERT INTO pricebook (name, price, date, grade) VALUES (?, ?, ?, ?)",
+            [
+                (row["name"], row["price"], row.get("date", ""), row.get("grade", ""))
+                for row in rows
+            ],
+        )
+        count = connection.execute("SELECT COUNT(*) FROM pricebook").fetchone()[0]
+    set_setting("pricebook_source", source)
+    set_setting("pricebook_imported_at", datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    set_setting("pricebook_version", str(int(get_setting("pricebook_version", "0")) + 1))
+    return count
+
+
+def load_pricebook_rows() -> list[dict[str, Any]]:
+    with _connect() as connection:
+        _ensure_pricebook_table(connection)
+        rows = connection.execute("SELECT name, price, date, grade FROM pricebook").fetchall()
+    return [dict(row) for row in rows]
+
+
+def pricebook_meta() -> dict[str, str]:
+    with _connect() as connection:
+        _ensure_pricebook_table(connection)
+        count = connection.execute("SELECT COUNT(*) FROM pricebook").fetchone()[0]
+    return {
+        "count": count,
+        "source": get_setting("pricebook_source"),
+        "imported_at": get_setting("pricebook_imported_at"),
+        "version": get_setting("pricebook_version", "0"),
+    }

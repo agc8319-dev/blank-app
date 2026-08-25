@@ -8,7 +8,9 @@ import streamlit as st
 
 import card_ladder
 import comps
+import comps_ui
 import detect
+import show_ui
 import store
 from psa_api import (
     PSAAuthError,
@@ -91,6 +93,10 @@ with st.sidebar:
     st.caption(f"{store.cached_cert_count()} certs cached — repeat scans are free.")
 
     st.divider()
+    st.subheader("Price book")
+    comps_ui.render_import()
+
+    st.divider()
     st.subheader("Card Ladder link")
     st.caption(f"Current: `{url_template()}`")
 
@@ -110,7 +116,7 @@ with st.sidebar:
         else:
             st.error("Couldn't find a search term in that URL.")
 
-    if st.button("Auto-detect instead", use_container_width=True):
+    if st.button("Auto-detect instead", width="stretch"):
         with st.spinner("Probing Card Ladder…"):
             st.session_state["probe"] = detect.probe_templates()
 
@@ -119,7 +125,7 @@ with st.sidebar:
         best = probe[0]
         if best["score"] > 0:
             st.success(f"Best match: HTTP {best['status']}")
-            if st.button(f"Use {best['template']}", use_container_width=True):
+            if st.button(f"Use {best['template']}", width="stretch"):
                 store.set_setting("url_template", best["template"])
                 del st.session_state["probe"]
                 st.rerun()
@@ -136,7 +142,7 @@ with st.sidebar:
                     for row in probe
                 ],
                 hide_index=True,
-                use_container_width=True,
+                width="stretch",
             )
 
     st.divider()
@@ -151,7 +157,7 @@ with st.sidebar:
         store.set_setting("query_template", current_query_template)
         st.rerun()
 
-    if st.button("Clear cert cache", use_container_width=True):
+    if st.button("Clear cert cache", width="stretch"):
         store.clear_cert_cache()
         st.toast("Cert cache cleared")
 
@@ -159,7 +165,9 @@ with st.sidebar:
 # --- Tabs -------------------------------------------------------------------
 
 st.title("🏈 Slab Scanner")
-scan_tab, bulk_tab, history_tab = st.tabs(["Scan", "Bulk", "History"])
+scan_tab, bulk_tab, sheet_tab, live_tab, history_tab = st.tabs(
+    ["Scan", "Bulk", "Floor sheet", "Live", "History"]
+)
 
 
 with scan_tab:
@@ -173,7 +181,7 @@ with scan_tab:
             label_visibility="collapsed",
         )
         submitted = columns[1].form_submit_button(
-            "Look up", use_container_width=True, type="primary"
+            "Look up", width="stretch", type="primary"
         )
 
     if submitted:
@@ -210,7 +218,7 @@ with scan_tab:
         with left:
             if cert.image_url:
                 try:
-                    st.image(cert.image_url, use_container_width=True)
+                    st.image(cert.image_url, width="stretch")
                 except Exception:
                     st.caption("Image unavailable.")
             else:
@@ -233,6 +241,12 @@ with scan_tab:
                 {"Field": list(details), "Value": [value or "—" for value in details.values()]}
             )
 
+        st.markdown("#### Instant comps")
+        instant_serial = comps.find_serial(cert.attributes, cert.variety)
+        comps_ui.render_instant(
+            comps.build_point130_query(current, instant_serial), instant_serial
+        )
+
         st.markdown("#### Paste into Card Ladder")
         for label, query in card_ladder.query_variants(current, query_template()).items():
             query_column, link_column = st.columns([4, 1])
@@ -244,7 +258,7 @@ with scan_tab:
                 st.link_button(
                     "Open ↗",
                     card_ladder.build_url(query, url_template()),
-                    use_container_width=True,
+                    width="stretch",
                 )
 
         st.markdown("#### Comps")
@@ -265,10 +279,10 @@ with scan_tab:
         comp_columns[0].link_button(
             "eBay sold ↗",
             comps.build_ebay_sold_url(current, serial, excluded),
-            use_container_width=True,
+            width="stretch",
         )
         comp_columns[1].link_button(
-            "130point ↗", comps.POINT130_URL, use_container_width=True
+            "130point ↗", comps.POINT130_URL, width="stretch"
         )
 
         st.caption("Paste into 130point:")
@@ -355,7 +369,7 @@ with bulk_tab:
         st.dataframe(
             bulk_rows,
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
             column_config={
                 "Card Ladder": st.column_config.LinkColumn(
                     "Card Ladder", display_text="Open ↗"
@@ -369,6 +383,14 @@ with bulk_tab:
             file_name="slab-batch.csv",
             mime="text/csv",
         )
+
+
+with sheet_tab:
+    show_ui.render_prep()
+
+
+with live_tab:
+    show_ui.render_live()
 
 
 with history_tab:
@@ -392,7 +414,7 @@ with history_tab:
                 }
                 for row in rows
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
         actions = st.columns([2, 2, 4])
@@ -401,8 +423,8 @@ with history_tab:
             data=store.scans_to_csv(rows),
             file_name="slab-scans.csv",
             mime="text/csv",
-            use_container_width=True,
+            width="stretch",
         )
-        if actions[1].button("Clear history", use_container_width=True):
+        if actions[1].button("Clear history", width="stretch"):
             store.clear_scans()
             st.rerun()

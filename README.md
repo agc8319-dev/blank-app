@@ -45,6 +45,43 @@ Each lookup shows four query phrasings, broad to narrow, each with a copy
 button and an **Open ↗** link. Start with the standard phrasing; fall back to
 the broader ones if Card Ladder doesn't match.
 
+## The floor sheet
+
+Mid-auction is the worst possible moment to work out what a card is worth, so
+the **Floor sheet** tab prices everything before you go live, and the **Live**
+tab reads it back one lot at a time.
+
+**Prep:** create a show, pull lots straight from scan history (comps auto-fill
+from the price book), set cost basis, and get a computed **floor** per lot —
+the higher of fee-adjusted break-even and a configurable share of the low comp,
+so a cheap card with an expensive comp can't go for pennies and a comp rule
+can't set a floor you'd lose money at. Fees default to Whatnot's cut
+(8% + 2.9% + $0.30) and are editable per show — verify them against a real
+payout. The sheet totals cost at risk, floor value, runtime, and floor $/hour.
+
+**Live:** phone-sized on purpose — a giant floor number, break-even, cost, and
+comp range, with one-tap **Sold** / **Passed** that advance to the next lot and
+a running net-after-fees P&L. Type the current bid and it tells you LOSING /
+UNDER FLOOR / CLEAR with exact dollars.
+
+## The price book (Card Ladder, instantly)
+
+Card Ladder has no public API and sits behind a login, so live scraping is off
+the table — against their terms and liable to break mid-show. Instead the app
+indexes a **Card Ladder CSV export** locally: import once in the sidebar
+(column mapping is guessed and confirmed once), and every scan then gets
+**instant comps** — sales count, range, median — in about 15ms from memory,
+with a serial-number filter so a /49 never matches a /25. Re-import any time;
+the freshest export replaces the book. Export instructions are in the sidebar.
+
+## Live eBay solds (dormant until keys)
+
+Sold-item data lives in eBay's Marketplace Insights API, which is
+limited-release: apply at developer.ebay.com, then put the keys in
+`.streamlit/secrets.toml` (`EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET` — gitignored,
+never commit them). The client is already wired and activates on its own; until
+then the one-click filtered sold-search links are the fast path.
+
 ## Comps that don't drift
 
 eBay silently broadens a search that returns too few exact matches — the
@@ -111,6 +148,11 @@ works regardless; only the deep link depends on the URL template.
 | `store.py` | SQLite cert cache, scan history, quota tracking, settings |
 | `detect.py` | Works out Card Ladder's search URL on your machine |
 | `comps.py` | Over-constrained eBay sold + 130point comp searches |
+| `pricebook.py` | Local Card Ladder index — instant fuzzy comp lookup |
+| `comps_ui.py` | Import flow + instant comps panel |
+| `floor.py` | Fee-adjusted break-even, floors, bid verdicts, show P&L |
+| `show_ui.py` | Floor sheet prep + phone-sized live card |
+| `ebay_api.py` | Marketplace Insights client, dormant until keys exist |
 | `run.sh` | One-command setup and launch |
 
 ## Scan history
