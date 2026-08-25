@@ -15,7 +15,12 @@ from urllib.parse import quote_plus
 # Field order follows how graded cards are normally written:
 # year, brand, set/parallel, player, card number.
 DEFAULT_QUERY_TEMPLATE = "{year} {brand} {variety} {subject} #{card_number}"
-DEFAULT_URL_TEMPLATE = "https://www.cardladder.com/search?q={query}"
+# Verified from the CardPulse overlay (whatnot-snap-value): sales history lives
+# on the app host — www.cardladder.com is the marketing site. Newest-first,
+# because the last few sales are the ones that matter.
+DEFAULT_URL_TEMPLATE = (
+    "https://app.cardladder.com/sales-history?sort=date&direction=desc&q={query}"
+)
 
 _PLACEHOLDER = re.compile(r"\{(\w+)\}")
 

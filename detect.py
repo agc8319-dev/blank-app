@@ -20,6 +20,7 @@ USER_AGENT = "Mozilla/5.0 (compatible; SlabScanner/1.0)"
 PROBE_TIMEOUT = 8
 
 CANDIDATE_TEMPLATES = [
+    "https://app.cardladder.com/sales-history?sort=date&direction=desc&q={query}",
     "https://www.cardladder.com/search?q={query}",
     "https://www.cardladder.com/search?query={query}",
     "https://www.cardladder.com/search?search={query}",
